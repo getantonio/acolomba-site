@@ -1,14 +1,14 @@
 {
   "current": {
-    "lastVideoWatched": "Practical exercise 1: Piggy Bank",
-    "lessonsCompleted": 24,
-    "nextLesson": 24,
-    "nextLessonTitle": "Practical exercise 2: Wizard hat",
+    "lastVideoWatched": "Practical exercise 3: Hamburger",
+    "lessonsCompleted": 25,
+    "nextLesson": 26,
+    "nextLessonTitle": "Introduction to Hard surface modeling",
     "phase": 1,
     "phaseTitle": "Blender 3D for Beginners: Complete Modeling & Texturing guide",
     "progressInVideo": "finished",
-    "section": 3,
-    "sectionTitle": "Organic modeling",
+    "section": 4,
+    "sectionTitle": "Hard surface modeling",
     "totalLessons": 305
   },
   "curriculum": [
@@ -579,6 +579,21 @@
       "proof": {
         "type": "image",
         "src": "/blenderwip/proof/lesson-023-20261127-20261128033924.png"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "lessons": [
+        25
+      ],
+      "lessonTitles": [
+        "Practical exercise 3: Hamburger"
+      ],
+      "lastVideoWatched": "Practical exercise 3: Hamburger",
+      "progressInVideo": "finished",
+      "proof": {
+        "type": "image",
+        "src": "/blenderwip/proof/lesson-025-20261129-20261130005214.png"
       }
     }
   ],
