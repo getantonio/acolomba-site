@@ -1,9 +1,9 @@
 {
   "current": {
-    "lastVideoWatched": "Introduction to Hard surface modeling",
-    "lessonsCompleted": 26,
-    "nextLesson": 27,
-    "nextLessonTitle": "Boolean operations",
+    "lastVideoWatched": "Tips and tricks for Hardsurface",
+    "lessonsCompleted": 29,
+    "nextLesson": 30,
+    "nextLessonTitle": "Practical exercise 1: Sword with gem",
     "phase": 1,
     "phaseTitle": "Blender 3D for Beginners: Complete Modeling & Texturing guide",
     "progressInVideo": "finished",
@@ -594,6 +594,21 @@
       "proof": {
         "type": "image",
         "src": "/blenderwip/proof/lesson-026-20261129-20261130033636.png"
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "lessons": [
+        29
+      ],
+      "lessonTitles": [
+        "Tips and tricks for Hardsurface"
+      ],
+      "lastVideoWatched": "Tips and tricks for Hardsurface",
+      "progressInVideo": "finished",
+      "proof": {
+        "type": "image",
+        "src": "/blenderwip/proof/lesson-029-20261209-20261209200229.png"
       }
     }
   ],
