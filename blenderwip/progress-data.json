@@ -610,6 +610,21 @@
         "type": "image",
         "src": "/blenderwip/proof/lesson-029-20261209-20261209200229.png"
       }
+    },
+    {
+      "date": "2026-12-09",
+      "lessons": [
+        29
+      ],
+      "lessonTitles": [
+        "Tips and tricks for Hardsurface"
+      ],
+      "lastVideoWatched": "Tips and tricks for Hardsurface",
+      "progressInVideo": "finished",
+      "proof": {
+        "type": "image",
+        "src": "/blenderwip/proof/lesson-029-20261209-20261209200400.png"
+      }
     }
   ],
   "trackingStarted": "2026-11-22"
