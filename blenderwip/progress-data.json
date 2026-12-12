@@ -638,21 +638,6 @@
       "progressInVideo": "finished",
       "proof": {
         "type": "image",
-        "src": "/blenderwip/proof/lesson-031-20261212-20261212151715.png"
-      }
-    },
-    {
-      "date": "2026-12-12",
-      "lessons": [
-        31
-      ],
-      "lessonTitles": [
-        "Practical exercise 2: Headphones"
-      ],
-      "lastVideoWatched": "Practical exercise 2: Headphones",
-      "progressInVideo": "finished",
-      "proof": {
-        "type": "image",
         "src": "/blenderwip/proof/lesson-031-20261212-20261212173400.png"
       }
     }
