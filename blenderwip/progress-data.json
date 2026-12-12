@@ -1,9 +1,9 @@
 {
   "current": {
-    "lastVideoWatched": "Practical exercise 1: Sword with gem",
-    "lessonsCompleted": 30,
-    "nextLesson": 31,
-    "nextLessonTitle": "Practical exercise 2: Headphones",
+    "lastVideoWatched": "Practical exercise 2: Headphones",
+    "lessonsCompleted": 31,
+    "nextLesson": 32,
+    "nextLessonTitle": "Practical exercise 3: Motorcycle helmet",
     "phase": 1,
     "phaseTitle": "Blender 3D for Beginners: Complete Modeling & Texturing guide",
     "progressInVideo": "finished",
@@ -624,6 +624,21 @@
       "proof": {
         "type": "image",
         "src": "/blenderwip/proof/lesson-030-20261211-20261211185131.png"
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "lessons": [
+        31
+      ],
+      "lessonTitles": [
+        "Practical exercise 2: Headphones"
+      ],
+      "lastVideoWatched": "Practical exercise 2: Headphones",
+      "progressInVideo": "finished",
+      "proof": {
+        "type": "image",
+        "src": "/blenderwip/proof/lesson-031-20261212-20261212151715.png"
       }
     }
   ],
