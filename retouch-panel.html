@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AC Retouch Kit — Free Beta Photoshop Panel for Retouchers</title>
+<meta name="description" content="AC Retouch Kit is a free beta Photoshop panel by high-end retoucher Antonio Colomba: frequency separation with per-band equalizer, fast skin retouch, record-your-own tool presets, luminosity masks, dodge &amp; burn, and more. PhotoCraft version included.">
+<meta name="theme-color" content="#0b0e14">
+<link rel="canonical" href="https://www.acolomba.com/retouch-panel.html">
+<meta property="og:title" content="AC Retouch Kit — Free Beta Photoshop Panel">
+<meta property="og:description" content="Frequency separation with a per-band equalizer, fast skin retouch, and tool presets you record yourself. Free beta by retoucher Antonio Colomba. PhotoCraft version included.">
+<meta property="og:url" content="https://www.acolomba.com/retouch-panel.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="marketing.css?v=challenge-packs-20260824">
+<style>
+  h1,h2,h3,h4{color:#ffffff!important}
+  *{box-sizing:border-box}
+  body{background:#0b0e14;color:#eef2f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:hidden}
+  a{color:#cfe1ff}
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+  .hero{position:relative;padding:84px 20px 70px;overflow:hidden;background:radial-gradient(900px 500px at 75% 20%,rgba(47,123,255,.22),transparent 60%),radial-gradient(700px 420px at 12% 85%,rgba(255,122,26,.14),transparent 60%)}
+  .heroIn{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:#7fb0ff}
+  .hero h1{font-size:clamp(2.6rem,5.5vw,4.2rem);line-height:1.02;margin:14px 0 18px}
+  .hero h1 .grad{background:linear-gradient(90deg,#5ea2ff,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:1.16rem;opacity:.88;line-height:1.6;margin:0 0 30px;max-width:540px}
+  .cta{display:inline-block;background:linear-gradient(135deg,#2f7bff,#ff7a1a);color:#fff!important;font-weight:800;padding:16px 38px;border-radius:12px;text-decoration:none;font-size:1.05rem;box-shadow:0 10px 34px rgba(47,123,255,.35)}
+  .cta.secondary{background:transparent;border:1px solid rgba(255,255,255,.35);margin-left:10px;box-shadow:none}
+  .note{font-size:.9rem;opacity:.72;margin-top:18px;line-height:1.6}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .badge{font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05)}
+  .badge.hot{border-color:rgba(255,138,61,.6);color:#ffb37e}
+  /* panel mock */
+  .panelWrap{display:flex;justify-content:center}
+  .panel{width:min(360px,100%);background:#2a2a2a;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px;font-size:11px;color:#e8e8e8;box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.04),0 0 90px rgba(47,123,255,.28);transform:rotate(.6deg)}
+  .ptitle{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:4px 6px 8px;color:#fff}
+  .pdot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#2f7bff,#ff7a1a);display:inline-block}
+  .pver{opacity:.5;font-weight:400;margin-left:auto}
+  .psec{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:5px 8px;margin-top:4px;font-weight:600}
+  .psec.alt{background:rgba(255,255,255,.16)}
+  .psec.open{background:rgba(45,108,223,.28);border-color:rgba(45,108,223,.55)}
+  .pchev{opacity:.6;font-size:10px}
+  .pbody{background:rgba(0,0,0,.19);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:6px;margin:2px 0 5px}
+  .pbody.alt{background:rgba(255,255,255,.06)}
+  .psub{color:#9fc0ff;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:10px;margin:8px 2px 4px;padding-top:5px;border-top:1px solid rgba(159,192,255,.35)}
+  .pseg,.pslider{display:flex;align-items:center;gap:8px;padding:3px 2px}
+  .plabel{width:78px;opacity:.85;white-space:nowrap}
+  .psegbox{flex:1;display:flex;border:1px solid rgba(255,255,255,.22);border-radius:5px;overflow:hidden}
+  .psegbox span{flex:1;text-align:center;padding:4px 0}
+  .psegbox span.on{background:#2d6cdf;color:#fff}
+  .ppick{display:flex;gap:6px;margin:5px 0}
+  .ppick span{flex:1;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);border-radius:3px;padding:4px 6px}
+  .ptrack{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);position:relative}
+  .pfill{position:absolute;left:0;top:0;bottom:0;background:#2d6cdf;border-radius:2px}
+  .pknob{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#d7d7d7;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.6)}
+  .pval{width:36px;text-align:right;font-variant-numeric:tabular-nums}
+  .prow{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:2px 0 4px}
+  .pbtn{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:2px 8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:3px;white-space:nowrap}
+  .pbtn.primary{background:#2d6cdf;border-color:#2d6cdf;color:#fff}
+  .pbtn.sel{background:rgba(45,108,223,.45);border-color:#2d6cdf;color:#fff}
+  .suggest{margin-top:8px}
+  .pstatus{background:rgba(45,108,223,.22);border-top:1px solid rgba(45,108,223,.6);padding:5px 8px;margin:6px -8px -8px;border-radius:0 0 10px 10px}
+  /* features */
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:72px 0;border-top:1px solid rgba(255,255,255,.07)}
+  .feat.flip .ftext{order:2} .feat.flip .fvis{order:1}
+  .fnum{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ff8a3d}
+  .feat h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:10px 0 14px;line-height:1.12}
+  .feat p{opacity:.86;line-height:1.65;font-size:1.05rem;margin:0 0 14px}
+  .feat ul{margin:0;padding-left:20px;opacity:.86;line-height:1.75}
+  .fvis{background:linear-gradient(160deg,rgba(47,123,255,.13),rgba(255,122,26,.07));border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px;min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+  .mini{background:#2a2a2a;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:12px;font-size:11px;color:#e8e8e8;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  .layerRow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:9px 12px;font-size:.92rem}
+  .layerRow b{color:#fff} .layerRow span{opacity:.65;margin-left:auto;font-size:.82rem}
+  .mask{width:26px;height:18px;border-radius:3px;background:#111;border:1px solid rgba(255,255,255,.35);flex:none}
+  .mask.w{background:#f2f2f2}
+  .eqBars{display:flex;align-items:flex-end;gap:18px;height:150px;justify-content:center;padding-top:10px}
+  .eqCol{text-align:center;font-size:.82rem;opacity:.9}
+  .eqBar{width:52px;border-radius:8px 8px 0 0;margin:0 auto 8px;background:linear-gradient(180deg,#5ea2ff,#2f7bff)}
+  .eqBar.mid{background:linear-gradient(180deg,#ffb37e,#ff7a1a)}
+  .bigStat{font-size:3rem;font-weight:800;color:#fff;line-height:1}
+  h2.section{font-size:clamp(1.8rem,3.6vw,2.5rem);margin:0 0 8px;text-align:center}
+  .sub{text-align:center;opacity:.78;margin:0 auto;max-width:660px;line-height:1.6}
+  .more{padding:72px 0;border-top:1px solid rgba(255,255,255,.07)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
+  .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:1.08rem}
+  .card p{opacity:.84;line-height:1.55;margin:0}
+  .card.hot{border-color:rgba(255,138,61,.5);background:linear-gradient(160deg,rgba(255,122,26,.12),rgba(47,123,255,.08))}
+  .install{background:rgba(47,123,255,.08);border:1px solid rgba(47,123,255,.3);border-radius:16px;padding:30px;margin:34px auto 0;max-width:820px;line-height:1.7}
+  .install ol{margin:8px 0 0 20px;padding:0}
+  .beta{text-align:center;padding:80px 20px;background:radial-gradient(700px 360px at 50% 0%,rgba(255,122,26,.16),transparent 65%)}
+  footer{text-align:center;opacity:.65;font-size:.9rem;padding:36px 20px;border-top:1px solid rgba(255,255,255,.08)}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:860px){.heroIn,.feat{grid-template-columns:1fr;gap:36px}.feat.flip .ftext{order:1}.feat.flip .fvis{order:2}.panel{transform:none}}
+  @media(max-width:640px){.cta{display:block;margin:10px auto;max-width:340px;text-align:center}.cta.secondary{margin-left:auto}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="heroIn">
+      <div>
+        <p class="kicker">Free Beta &middot; Photoshop Panel + PhotoCraft</p>
+        <h1>The retouching panel that becomes <span class="grad">yours.</span></h1>
+        <p class="lede">AC Retouch Kit is built by a working high-end retoucher, not a software company. Frequency separation with a true per-band equalizer, fast skin retouch, and tool presets you record yourself — so the panel bends to your workflow, not the other way around.</p>
+        <a class="cta" href="https://drive.google.com/drive/folders/1u4vUXNRiOWpS4MyqShypFRUZzlQcBJwo" target="_blank" rel="noopener">Download Free Beta</a>
+        <a class="cta secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSeYwDvpfVXJrNXu2eX6YgMmt7G3CiarTDwzRMXpo8cXiHcfNA/viewform" target="_blank" rel="noopener">Beta Feedback</a>
+        <p class="note">Version 2.46 &middot; Free while in beta &middot; Mac &amp; Windows</p>
+        <div class="badges">
+          <span class="badge">Photoshop panel</span>
+          <span class="badge hot">PhotoCraft version included</span>
+          <span class="badge">No subscription</span>
+          <span class="badge">Sliders remember you</span>
+        </div>
+      </div>
+      <div class="panelWrap">
+<div class="panel" aria-label="AC Retouch Kit panel preview">
+  <div class="ptitle"><span class="pdot"></span>AC Retouch Kit <span class="pver">v2.46</span></div>
+  <div class="psec "><span>Layers</span><span class="pchev">▸</span></div>
+  <div class="psec open"><span>Frequency Separation</span><span class="pchev">▾</span></div>
+  <div class="pbody">
+    <div class="pseg"><span class="plabel">Bit Depth</span><span class="psegbox"><span class="on">Auto</span><span>8-bit</span><span>16-bit</span></span></div>
+    <div class="ppick"><span>Skin ▾</span><span>Median ▾</span></div>
+    <div class="psub">2-Band Separation</div>
+    <div class="pslider"><span class="plabel">Detail Radius</span><span class="ptrack"><span class="pfill" style="width:18%"></span><span class="pknob" style="left:18%"></span></span><span class="pval">12px</span></div>
+    <div class="prow"><span class="pbtn primary">Build 2-Band</span></div>
+    <div class="psub">FS Equalizer</div>
+    <div class="pslider"><span class="plabel">Mid Gain</span><span class="ptrack"><span class="pfill" style="width:50%"></span><span class="pknob" style="left:50%"></span></span><span class="pval">100%</span></div>
+    <div class="pslider"><span class="plabel">High Gain</span><span class="ptrack"><span class="pfill" style="width:60%"></span><span class="pknob" style="left:60%"></span></span><span class="pval">120%</span></div>
+    <div class="pslider"><span class="plabel">Grain</span><span class="ptrack"><span class="pfill" style="width:2%"></span><span class="pknob" style="left:2%"></span></span><span class="pval">0%</span></div>
+    <div class="prow"><span class="pbtn primary">Build FS Equalizer</span></div>
+  </div>
+  <div class="psec open alt"><span>Brush Presets</span><span class="pchev">▾</span></div>
+  <div class="pbody alt">
+    <div class="pgrid"><span class="pbtn sel">Mixer Brush</span><span class="pbtn ">Brush</span><span class="pbtn ">Clone</span><span class="pbtn ">Patch</span><span class="pbtn ">Adjustment Brush</span><span class="pbtn ">Eyedropper</span></div>
+    <div class="prow"><span class="pbtn ">Record Tool Preset</span><span class="pbtn ">Update</span><span class="pbtn ">Delete</span><span class="pbtn ">▾</span></div>
+  </div>
+  <div class="psec "><span>Fast Skin Retouch</span><span class="pchev">▸</span></div>
+  <div class="psec alt"><span>Denoise</span><span class="pchev">▸</span></div>
+  <div class="psec "><span>Luminosity Masks</span><span class="pchev">▸</span></div>
+  <div class="psec alt"><span>Feather / Blur</span><span class="pchev">▸</span></div>
+  <div class="psec "><span>Dodge &amp; Burn / Check</span><span class="pchev">▸</span></div>
+  <div class="psec alt"><span>Paths / Channels</span><span class="pchev">▸</span></div>
+  <div class="psec "><span>Finish</span><span class="pchev">▸</span></div>
+  <div class="psec alt"><span>Match Color</span><span class="pchev">▸</span></div>
+  <div class="psec "><span>Export</span><span class="pchev">▸</span></div>
+  <div class="prow suggest"><span class="pbtn ">Suggest an improvement</span></div>
+  <div class="pstatus">Ready.</div>
+</div></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="feat reveal">
+      <div class="ftext">
+        <div class="fnum">01 &middot; Record Tool Presets</div>
+        <h2>Your panel. Your tools.</h2>
+        <p>Select any tool — Mixer Brush, Clone Stamp, Patch, Adjustment Brush, Eyedropper — set it up exactly your way, hit <b>Record Tool Preset</b>, and it becomes a button in the panel. Up to <b>24 of them</b>, auto-named, duplicates numbered.</p>
+        <ul>
+          <li>Update a preset in place when your settings evolve</li>
+          <li>Export your whole set to a file, load it on another machine</li>
+          <li>Delete All hides behind a 5-second &ldquo;are you sure?&rdquo;</li>
+        </ul>
+      </div>
+      <div class="fvis">
+        <div class="mini">
+          <div class="psec open" style="margin-top:0"><span>Brush Presets</span><span class="pchev">▾</span></div>
+          <div class="pgrid" style="margin-top:8px"><span class="pbtn sel">Mixer Brush</span><span class="pbtn ">Brush</span><span class="pbtn ">Clone</span><span class="pbtn ">Patch</span><span class="pbtn ">Adjustment Brush</span><span class="pbtn ">Eyedropper</span><span class="pbtn ">Mixer Brush 2</span><span class="pbtn ">Healing</span><span class="pbtn ">Remove</span></div>
+          <div class="prow"><span class="pbtn primary">Record Tool Preset</span><span class="pbtn ">Update</span><span class="pbtn ">Delete</span><span class="pbtn ">▾</span></div>
+        </div>
+        <p style="margin:0;opacity:.75;font-size:.92rem">No other panel lets you capture any tool, with its exact settings, as your own button.</p>
+      </div>
+    </section>
+
+    <section class="feat flip reveal">
+      <div class="ftext">
+        <div class="fnum">02 &middot; Frequency Separation</div>
+        <h2>An equalizer for skin.</h2>
+        <p>2-band and 3-band builds — then the part nobody else does: a <b>per-band equalizer</b>. Gain and saturation for Low, Mid, and High, separately, all reversible Smart Filters.</p>
+        <p><b>Mid at 100% is the exact original.</b> Turn it down to calm blotchy color without touching texture. Push High to bring pore detail forward. It&rsquo;s mixing, not retouching roulette.</p>
+        <ul>
+          <li>Skin / Beauty / Product / Reset presets</li>
+          <li>Gaussian, Median, Bilateral, or Box blur</li>
+          <li>8-bit and 16-bit handled correctly, automatically</li>
+        </ul>
+      </div>
+      <div class="fvis">
+        <div class="eqBars">
+          <div class="eqCol"><div class="eqBar" style="height:74px"></div>Low<br>color</div>
+          <div class="eqCol"><div class="eqBar mid" style="height:118px"></div>Mid<br>100% = original</div>
+          <div class="eqCol"><div class="eqBar" style="height:138px"></div>High<br>texture</div>
+        </div>
+        <div class="mini"><div class="pslider"><span class="plabel">Mid Gain</span><span class="ptrack"><span class="pfill" style="width:33%"></span><span class="pknob" style="left:33%"></span></span><span class="pval">65%</span></div><div class="pslider"><span class="plabel">High Gain</span><span class="ptrack"><span class="pfill" style="width:60%"></span><span class="pknob" style="left:60%"></span></span><span class="pval">120%</span></div></div>
+      </div>
+    </section>
+
+    <section class="feat reveal">
+      <div class="ftext">
+        <div class="fnum">03 &middot; Fast Skin Retouch</div>
+        <h2>One click. Full stack. Paint.</h2>
+        <p>Color, texture, and original-texture layers built as Smart Objects, grouped behind a black mask with Blend If already set. Median, High Pass, and noise on sliders that remember your numbers.</p>
+        <p>No setup ritual. Build it, paint where the skin needs it, done.</p>
+      </div>
+      <div class="fvis">
+        <div class="layerRow"><span class="mask"></span><b>Fast Skin RT</b><span>group &middot; black mask</span></div>
+        <div class="layerRow" style="margin-left:26px"><b>ogTexture</b><span>High Pass &middot; Linear Light</span></div>
+        <div class="layerRow" style="margin-left:26px"><b>Texture</b><span>noise &middot; 60% opacity</span></div>
+        <div class="layerRow" style="margin-left:26px"><b>color</b><span>Median</span></div>
+        <div class="mini"><div class="pslider"><span class="plabel">Median</span><span class="ptrack"><span class="pfill" style="width:14%"></span><span class="pknob" style="left:14%"></span></span><span class="pval">33px</span></div><div class="pslider"><span class="plabel">High Pass</span><span class="ptrack"><span class="pfill" style="width:100%"></span><span class="pknob" style="left:100%"></span></span><span class="pval">6px</span></div><div class="pslider"><span class="plabel">Noise</span><span class="ptrack"><span class="pfill" style="width:33%"></span><span class="pknob" style="left:33%"></span></span><span class="pval">33%</span></div></div>
+      </div>
+    </section>
+
+    <section class="feat flip reveal">
+      <div class="ftext">
+        <div class="fnum">04 &middot; Masks, D&amp;B &amp; Check</div>
+        <h2>See every blotch you&rsquo;re fixing.</h2>
+        <p>Luminosity masks built the classic calculations way — highlights, shadows, and midtones, squared for tighter selections. Four dodge &amp; burn setups, each with CHECK layers: solar curve and saturation, so uneven skin has nowhere to hide.</p>
+        <ul>
+          <li>Gray, Curves, Solid White, and Solid Black D&amp;B</li>
+          <li>CHECK layers sit outside your retouch group, masks black, ready</li>
+          <li>Load any mask as a selection in one click</li>
+        </ul>
+      </div>
+      <div class="fvis">
+        <div class="layerRow"><span class="mask"></span><b>CHECK</b><span>solar + saturation</span></div>
+        <div class="layerRow"><span class="mask"></span><b>Dodge</b><span>curves</span></div>
+        <div class="layerRow"><span class="mask"></span><b>Burn</b><span>curves</span></div>
+        <div class="mini"><div class="pgrid" style="grid-template-columns:repeat(4,1fr)"><span class="pbtn ">Gray</span><span class="pbtn sel">Curves</span><span class="pbtn ">Solid White</span><span class="pbtn ">Solid Black</span></div>
+        <div class="prow"><span class="pbtn primary">CHECK Layers</span></div></div>
+      </div>
+    </section>
+
+    <section class="feat reveal">
+      <div class="ftext">
+        <div class="fnum">05 &middot; Finish, Match &amp; Export</div>
+        <h2>Land the file clean.</h2>
+        <p>Apply Image sharpening — not High Pass — color grade, liquify prep, hair cleanup, and eye detail. Match Color pulls a source color and applies it to your selection, with sample sizes from 5&times;5 to 101&times;101.</p>
+        <p>Export JPEG, PNG, or PSB with the profile embedded, a 2048px proxy for prep, or batch a whole folder — it never overwrites your files.</p>
+      </div>
+      <div class="fvis">
+        <div class="mini">
+          <div class="pgrid" style="grid-template-columns:repeat(3,1fr)"><span class="pbtn ">Color Grade</span><span class="pbtn sel">Sharpen</span><span class="pbtn ">Liquify Prep</span><span class="pbtn ">Hair Cleanup</span><span class="pbtn ">Eye Detail</span><span class="pbtn ">Match Color</span></div>
+          <div class="psub">Export</div>
+          <div class="pslider"><span class="plabel">Quality</span><span class="ptrack"><span class="pfill" style="width:100%"></span><span class="pknob" style="left:100%"></span></span><span class="pval">12</span></div>
+          <div class="pgrid" style="grid-template-columns:repeat(4,1fr)"><span class="pbtn primary">JPEG</span><span class="pbtn ">PNG</span><span class="pbtn ">PSB</span><span class="pbtn ">2048px Proxy</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat flip reveal">
+      <div class="ftext">
+        <div class="fnum">06 &middot; PhotoCraft Included</div>
+        <h2>Not on Photoshop? Same kit.</h2>
+        <p>The download folder also holds the <b>PhotoCraft version</b> — the same retouching builds as a PhotoCraft action set, including the frequency separation stack, for retouchers working outside Photoshop.</p>
+        <ul>
+          <li>Included free in the same download folder</li>
+          <li>Install: quit PhotoCraft, copy <b>actions.json</b> into your PhotoCraft <b>Presets</b> folder, reopen</li>
+          <li>Back up your existing actions.json first</li>
+        </ul>
+      </div>
+      <div class="fvis">
+        <div class="bigStat">2<span style="font-size:1.2rem;opacity:.7"> apps, 1 download</span></div>
+        <div class="layerRow"><b>Photoshop</b><span>UXP panel &middot; .ccx + manual installers</span></div>
+        <div class="layerRow"><b>PhotoCraft</b><span>action set &middot; actions.json</span></div>
+        <p style="margin:0;opacity:.75;font-size:.92rem">One folder, latest build of both, always.</p>
+      </div>
+    </section>
+
+    <section class="more reveal">
+      <h2 class="section">Everything else in the drawer</h2>
+      <p class="sub">Clean accordion sections that stay closed until you need them. Screen space belongs to your image.</p>
+      <div class="grid">
+        <div class="card"><h3>Layers</h3><p>Build the retouch stack, cleanup layer, stamp visible, duplicate, group — the moves you make fifty times a day.</p></div>
+        <div class="card"><h3>Denoise &amp; Add Noise</h3><p>Edge-masked denoise setup, plus monochromatic uniform noise layers with scale and blur, fully reversible.</p></div>
+        <div class="card"><h3>Feather / Blur</h3><p>Feather a selection or Quick Mask by the slider; Gaussian-blur a layer, mask, or channel the same way.</p></div>
+        <div class="card"><h3>Paths / Channels</h3><p>Selection to channel, selection to path, path back to selection — named, with tolerance control.</p></div>
+        <div class="card"><h3>Remembered sliders</h3><p>Every slider keeps your last value between sessions. Defaults are shown, never blank.</p></div>
+        <div class="card hot"><h3>Suggest an improvement</h3><p>There&rsquo;s a button for it right in the panel. Beta suggestions get read — the good ones get built.</p></div>
+      </div>
+
+      <h2 class="section" style="margin-top:72px">Install in a minute</h2>
+      <div class="install">
+        <ol>
+          <li>Quit Photoshop.</li>
+          <li>Open the <a href="https://drive.google.com/drive/folders/1u4vUXNRiOWpS4MyqShypFRUZzlQcBJwo" target="_blank" rel="noopener">download folder</a> and grab your version: the <strong>.ccx</strong> file if you use Creative Cloud (double-click it), or the <strong>PC / Mac manual install</strong> zip if you don&rsquo;t. PhotoCraft users: take the PhotoCraft zip and copy <strong>actions.json</strong> into your PhotoCraft Presets folder.</li>
+          <li>Reopen Photoshop — the panel is under <strong>Plugins &gt; AC Retouch Kit</strong>.</li>
+        </ol>
+        <p style="margin:14px 0 0">The folder always holds the latest build. When a new version drops, download it again — your recorded presets and slider settings are kept by Photoshop, not the installer.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="beta reveal">
+    <h2 class="section">Beta means your voice counts</h2>
+    <p class="sub">This panel is shaped by the retouchers who use it. Found a bug, missing a technique, want a whole new section? Tell me — every suggestion gets read, and the good ones get built.</p>
+    <p style="margin-top:28px"><a class="cta" href="https://drive.google.com/drive/folders/1u4vUXNRiOWpS4MyqShypFRUZzlQcBJwo" target="_blank" rel="noopener">Download Free Beta</a>
+    <a class="cta secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSeYwDvpfVXJrNXu2eX6YgMmt7G3CiarTDwzRMXpo8cXiHcfNA/viewform" target="_blank" rel="noopener">Beta feedback / suggest a feature</a></p>
+  </section>
+</main>
+<footer>
+  <p>AC Retouch Kit by Antonio Colomba — high-end retoucher, New York.</p>
+  <p><a href="https://www.acolomba.com">acolomba.com</a> &middot; <a href="mailto:getantonio@gmail.com">getantonio@gmail.com</a></p>
+</footer>
+<script>
+(function(){try{var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.12});els.forEach(function(e){io.observe(e)});}catch(e){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});}})();
+</script>
+<script data-bs-track="1">
+(function () {
+  try {
+    if (navigator.doNotTrack === "1") return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    var SUPABASE_URL = 'https://gcmuymquuoqaqofsrbdq.supabase.co';
+    var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjbXV5bXF1dW9xYXFvZnNyYmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyNjY3MTIsImV4cCI6MjEwMjg0MjcxMn0.HE3Qqq5YqeCE2HD6lW5oVZNsmRbyNAvhqyl9SFoowog';
+    var payload = JSON.stringify({
+      site: location.hostname,
+      path: location.pathname,
+      referrer: document.referrer || null
+    });
+    fetch(SUPABASE_URL + '/rest/v1/pageviews', {
+      method: 'POST',
+      headers: {
+        'apikey': ANON_KEY,
+        'Authorization': 'Bearer ' + ANON_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: payload,
+      keepalive: true,
+      credentials: 'omit'
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+<script data-bs-affclicks="1">
+(function () {
+  try {
+    if (navigator.doNotTrack === "1") return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    var SUPABASE_URL = 'https://gcmuymquuoqaqofsrbdq.supabase.co';
+    var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjbXV5bXF1dW9xYXFvZnNyYmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyNjY3MTIsImV4cCI6MjEwMjg0MjcxMn0.HE3Qqq5YqeCE2HD6lW5oVZNsmRbyNAvhqyl9SFoowog';
+    document.addEventListener('click', function (e) {
+      try {
+        var a = e.target && e.target.closest ? e.target.closest('a[href*="amazon."]') : null;
+        if (!a || !a.href) return;
+        var payload = JSON.stringify({
+          site: location.hostname,
+          path: location.pathname,
+          target_url: a.href
+        });
+        fetch(SUPABASE_URL + '/rest/v1/affclicks', {
+          method: 'POST',
+          headers: {
+            'apikey': ANON_KEY,
+            'Authorization': 'Bearer ' + ANON_KEY,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal'
+          },
+          body: payload,
+          keepalive: true,
+          credentials: 'omit'
+        }).catch(function () {});
+      } catch (err) {}
+    }, true);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
