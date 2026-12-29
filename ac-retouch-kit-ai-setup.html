@@ -116,7 +116,7 @@
 </head>
 <body>
 <main class="guide">
-  <p class="kicker">AC Retouch Kit &middot; Version 3.12</p>
+  <p class="kicker">AC Retouch Kit &middot; Version 3.13</p>
   <h1>AI Fill (Local) Setup Guide</h1>
   <p>Free generative fill inside Photoshop, no Adobe credits. The panel sends your selection to <strong>ComfyUI</strong> running on your own machine with <strong>FLUX.2 Klein 4B</strong> (Apache-2.0, commercial-safe). Big selections auto-tile with feathered overlaps, so print-resolution files work past Adobe&rsquo;s 2048px generation cap. Nothing leaves your computer.</p>
   <p>The same panel works everywhere — Windows PC, MacBook, studio Mac. Only the ComfyUI install differs; the panel auto-picks tile size from the GPU it finds (Tier: Auto), or set Small / Medium / Large yourself.</p>
@@ -134,12 +134,24 @@ python main.py</code></pre>
   <p>Apple Silicon uses MPS automatically. Update ComfyUI to a current build — Klein needs the FLUX.2 core nodes (ComfyUI 0.9+; newer is better).</p>
 
   <h2>2. Download the three model files (~12.5 GB total)</h2>
+  <div class="callout"><strong>Easy path (v3.13+):</strong> in Photoshop open <strong>AI Fill (Local)</strong> and hit <strong>Download Models</strong>. Pick your ComfyUI <code>models</code> folder (ComfyUI Desktop: <code>ComfyUI-Shared/models</code>; picking the ComfyUI root works too). All three files download from Hugging Face into the right subfolders with progress in the status line — Macs get the full-precision model automatically, Windows/NVIDIA gets fp8. Restart ComfyUI afterward, then <strong>Check Server</strong>.</div>
+  <p>Where the files land:</p>
+  <pre><code>ComfyUI/
+└── models/
+    ├── diffusion_models/
+    │   ├── flux-2-klein-4b-fp8.safetensors   (Windows/NVIDIA)
+    │   └── flux-2-klein-4b.safetensors       (Mac, full precision)
+    ├── text_encoders/
+    │   └── qwen_3_4b.safetensors
+    └── vae/
+        └── flux2-vae.safetensors</code></pre>
+  <p><strong>Manual path:</strong> download each file (direct links) and move it into the folder shown.</p>
   <table>
     <tr><th>File</th><th>Put in</th><th>Source</th></tr>
-    <tr><td><code>flux-2-klein-4b-fp8.safetensors</code> (~4.1 GB, Windows/NVIDIA)</td><td><code>ComfyUI/models/diffusion_models/</code></td><td><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8" target="_blank" rel="noopener">huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8</a></td></tr>
-    <tr><td><code>flux-2-klein-4b.safetensors</code> (~7.8 GB, Mac — fp8 does not run on Apple Silicon MPS)</td><td><code>ComfyUI/models/diffusion_models/</code></td><td><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B" target="_blank" rel="noopener">huggingface.co/black-forest-labs/FLUX.2-klein-4B</a></td></tr>
-    <tr><td><code>qwen_3_4b.safetensors</code> (~8 GB)</td><td><code>ComfyUI/models/text_encoders/</code></td><td><a href="https://huggingface.co/Comfy-Org/flux2-klein-4B" target="_blank" rel="noopener">huggingface.co/Comfy-Org/flux2-klein-4B</a> (split_files/text_encoders/)</td></tr>
-    <tr><td><code>flux2-vae.safetensors</code> (~0.3 GB)</td><td><code>ComfyUI/models/vae/</code></td><td><a href="https://huggingface.co/Comfy-Org/flux2-dev" target="_blank" rel="noopener">huggingface.co/Comfy-Org/flux2-dev</a> (split_files/vae/)</td></tr>
+    <tr><td><code>flux-2-klein-4b-fp8.safetensors</code> (~4.1 GB, Windows/NVIDIA)</td><td><code>ComfyUI/models/diffusion_models/</code></td><td><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/main/flux-2-klein-4b-fp8.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
+    <tr><td><code>flux-2-klein-4b.safetensors</code> (~7.8 GB, Mac — fp8 does not run on Apple Silicon MPS)</td><td><code>ComfyUI/models/diffusion_models/</code></td><td><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/flux-2-klein-4b.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
+    <tr><td><code>qwen_3_4b.safetensors</code> (~8 GB)</td><td><code>ComfyUI/models/text_encoders/</code></td><td><a href="https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
+    <tr><td><code>flux2-vae.safetensors</code> (~0.3 GB)</td><td><code>ComfyUI/models/vae/</code></td><td><a href="https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
   </table>
   <ul>
     <li>The panel accepts either diffusion file and picks whichever it finds — download the fp8 one for NVIDIA, the full one for Mac.</li>
@@ -152,7 +164,7 @@ python main.py</code></pre>
   <h2>3. First test</h2>
   <ol>
     <li>Start ComfyUI and confirm <code>http://localhost:8188</code> opens in a browser.</li>
-    <li>Quit Photoshop, install AC Retouch Kit v3.12 (manual installer or .ccx), reopen Photoshop.</li>
+    <li>Quit Photoshop, install AC Retouch Kit v3.13 (manual installer or .ccx), reopen Photoshop.</li>
     <li>Open the <strong>AI Fill (Local)</strong> section and hit <strong>Check Server</strong>. The status should name your GPU, tier, and &ldquo;Models found&rdquo;. If it lists MISSING MODELS, the files are in the wrong folders — fix and re-check.</li>
     <li>Open a test image, make a small selection (under ~800px), leave the prompt empty (= remove object) or type what should be there, and hit <strong>AI Fill Selection</strong>. The result lands as a new &ldquo;AI Fill&rdquo; layer masked to your selection. Originals untouched.</li>
     <li>Then select something big (over 1024px on an 8GB card) and watch the status count tiles — that&rsquo;s the tiling path for print files.</li>
@@ -161,6 +173,7 @@ python main.py</code></pre>
   <h2>Troubleshooting</h2>
   <ul>
     <li><strong>&ldquo;Cannot reach ComfyUI&rdquo;</strong> — ComfyUI is not running, or the address in the Server field is wrong. Use <code>http://localhost:8188</code>; the numeric <code>127.0.0.1</code> address is rejected by a Photoshop UXP bug, and the panel rewrites it to localhost for you.</li>
+    <li><strong>Download Models failed</strong> — read the exact wording in the status line; re-running skips files already complete, and the manual direct links above always work as fallback.</li>
     <li><strong>Generation failed / node errors</strong> — read the exact wording in the panel status line and in the ComfyUI console window. Update ComfyUI first; Klein needs current FLUX.2 core nodes.</li>
     <li><strong>Result shifted or soft</strong> — Klein edit regenerates the whole tile; the mask confines it to your selection. Feather your selection slightly for invisible edges.</li>
     <li><strong>Slow first tile</strong> — normal: ~12 GB of models loading into VRAM/RAM.</li>
