@@ -100,12 +100,12 @@
 
   /* SI Rebuild before/after sliders */
   .baSection{padding:72px 0 20px}
-  .baGroup{margin:44px 0 6px;color:#ffb37e!important;letter-spacing:.04em;text-transform:uppercase;font-size:15px}
-  .baCard{margin:22px 0 34px;max-width:980px}
+  .baGroup{max-width:800px;margin:44px auto 6px;color:#ffb37e!important;letter-spacing:.04em;text-transform:uppercase;font-size:15px}
+  .baCard{margin:22px auto 34px;max-width:800px}
   .baTitle{margin:0 0 10px;font-size:22px}
   .baCard p{color:#c9c9d1;margin:10px 2px;line-height:1.55}
-  .ba{position:relative;overflow:hidden;border-radius:14px;background:#222;touch-action:none;user-select:none}
-  .ba img{display:block;width:100%;height:auto}
+  .ba{position:relative;max-width:800px;max-height:800px;margin:0 auto;overflow:hidden;border-radius:14px;background:#222;touch-action:none;user-select:none}
+  .ba img{display:block;width:100%;height:auto;max-width:800px;max-height:800px}
   .ba .before-wrap{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
   .ba .before{width:100%;height:100%;object-fit:cover}
   .ba .tag{position:absolute;top:12px;background:rgba(0,0,0,.62);color:#fff;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:none}
@@ -182,105 +182,105 @@
       <h2 class="section">Local Super Intelligence Rebuild</h2>
       <p class="sub">On your machine. No credits. No uploads. Select the problem, describe the fix — <b>Fast Rebuild (recommended)</b> for the edit in seconds, Quality 2x / 3x / 4x when the file has to grow. Drag each slider to compare, from simple fixes to complex rebuilds. Every rebuild lands on its own masked layer: keep it, dial it back, or throw it away.</p>
 <h3 class="baGroup">Simple fixes</h3><section class="baCard"><h4 class="baTitle">Stray hair across the face</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,800px)">
 <img class="after" loading="lazy" src="images/retouch-kit/01-stray-hair-after.jpg" alt="Stray hair across the face after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/01-stray-hair-before.jpg" alt="Stray hair across the face before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Stray hair across the face">
 </div><p>Strands gone. Skin texture intact.</p></section><section class="baCard"><h4 class="baTitle">Acne marks, cleared</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,800px)">
 <img class="after" loading="lazy" src="images/retouch-kit/02-acne-after.jpg" alt="Acne marks, cleared after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/02-acne-before.jpg" alt="Acne marks, cleared before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Acne marks, cleared">
 </div><p>Texture and identity untouched.</p></section><section class="baCard"><h4 class="baTitle">Severe acne and scarring</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,533px)">
 <img class="after" loading="lazy" src="images/retouch-kit/03-severe-acne-after.jpg" alt="Severe acne and scarring after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/03-severe-acne-before.jpg" alt="Severe acne and scarring before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Severe acne and scarring">
 </div><p>The hardest skin test. Pores still real.</p></section><section class="baCard"><h4 class="baTitle">Age spots and deep lines, calmed</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,800px)">
 <img class="after" loading="lazy" src="images/retouch-kit/04-elderly-woman-after.jpg" alt="Age spots and deep lines, calmed after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/04-elderly-woman-before.jpg" alt="Age spots and deep lines, calmed before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Age spots and deep lines, calmed">
 </div><p>Character kept. Nothing erased.</p></section><section class="baCard"><h4 class="baTitle">Weathered skin, softened</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,593px)">
 <img class="after" loading="lazy" src="images/retouch-kit/05-elderly-man-after.jpg" alt="Weathered skin, softened after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/05-elderly-man-before.jpg" alt="Weathered skin, softened before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Weathered skin, softened">
 </div><p>Spots and redness calmed, beard protected.</p></section><h3 class="baGroup">Shadow and reflection</h3><section class="baCard"><h4 class="baTitle">Leaf shadow on a face</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,530px)">
 <img class="after" loading="lazy" src="images/retouch-kit/06-shadow-after.jpg" alt="Leaf shadow on a face after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/06-shadow-before.jpg" alt="Leaf shadow on a face before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Leaf shadow on a face">
 </div><p>Fern pattern gone, face readable again.</p></section><section class="baCard"><h4 class="baTitle">Reflection out of eyeglasses</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,800px)">
 <img class="after" loading="lazy" src="images/retouch-kit/07-eyeglass-after.jpg" alt="Reflection out of eyeglasses after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/07-eyeglass-before.jpg" alt="Reflection out of eyeglasses before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Reflection out of eyeglasses">
 </div><p>Eyes back behind the lenses.</p></section><h3 class="baGroup">Removal</h3><section class="baCard"><h4 class="baTitle">Full tattoo, removed</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,533px)">
 <img class="after" loading="lazy" src="images/retouch-kit/08-tattoo-after.jpg" alt="Full tattoo, removed after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/08-tattoo-before.jpg" alt="Full tattoo, removed before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Full tattoo, removed">
 </div><p>Clean arm, lighting matched.</p></section><section class="baCard"><h4 class="baTitle">Stranger and footprints, gone</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,800px)">
 <img class="after" loading="lazy" src="images/retouch-kit/09-beach-after.jpg" alt="Stranger and footprints, gone after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/09-beach-before.jpg" alt="Stranger and footprints, gone before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Stranger and footprints, gone">
 </div><p>An empty beach again.</p></section><section class="baCard"><h4 class="baTitle">A whole crowd, rebuilt street</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,800px)">
 <img class="after" loading="lazy" src="images/retouch-kit/10-crowd-after.jpg" alt="A whole crowd, rebuilt street after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/10-crowd-before.jpg" alt="A whole crowd, rebuilt street before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: A whole crowd, rebuilt street">
 </div><p>Crowd gone, street reconstructed underneath.</p></section><h3 class="baGroup">Wires and signs</h3><section class="baCard"><h4 class="baTitle">Tram wires over a city street</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,800px)">
 <img class="after" loading="lazy" src="images/retouch-kit/11-tram-wires-after.jpg" alt="Tram wires over a city street after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/11-tram-wires-before.jpg" alt="Tram wires over a city street before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Tram wires over a city street">
 </div><p>Wires crossing rooftops and sky, gone.</p></section><section class="baCard"><h4 class="baTitle">Sign pole covering half a facade</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,800px)">
 <img class="after" loading="lazy" src="images/retouch-kit/12-sign-pole-after.jpg" alt="Sign pole covering half a facade after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/12-sign-pole-before.jpg" alt="Sign pole covering half a facade before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Sign pole covering half a facade">
 </div><p>Rebuilt window by window, in perspective.</p></section><h3 class="baGroup">Complex rebuilds</h3><section class="baCard"><h4 class="baTitle">Red-brick facade rebuild</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,533px)">
 <img class="after" loading="lazy" src="images/retouch-kit/13-facade-after.jpg" alt="Red-brick facade rebuild after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/13-facade-before.jpg" alt="Red-brick facade rebuild before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Red-brick facade rebuild">
 </div><p>Sign removed, brick courses and windows intact.</p></section><section class="baCard"><h4 class="baTitle">Pole and a rat&#x27;s nest of wire</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,800px)">
 <img class="after" loading="lazy" src="images/retouch-kit/14-pole-after.jpg" alt="Pole and a rat&#x27;s nest of wire after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/14-pole-before.jpg" alt="Pole and a rat&#x27;s nest of wire before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Pole and a rat&#x27;s nest of wire">
 </div><p>Gone — building, sky and trees reconstructed.</p></section><section class="baCard"><h4 class="baTitle">Landscape, cleaned</h4>
-<div class="ba" style="--pos:50%">
+<div class="ba" style="--pos:50%;width:min(100%,800px)">
 <img class="after" loading="lazy" src="images/retouch-kit/15-landscape-after.jpg" alt="Landscape, cleaned after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/15-landscape-before.jpg" alt="Landscape, cleaned before"></div>
 <span class="tag left">Before</span><span class="tag right">After</span>
