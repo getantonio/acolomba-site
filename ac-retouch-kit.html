@@ -98,12 +98,24 @@
   @media(max-width:860px){.heroIn,.feat{grid-template-columns:1fr;gap:36px}.feat.flip .ftext{order:1}.feat.flip .fvis{order:2}.panel{transform:none}}
   @media(max-width:640px){.cta{display:block;margin:10px auto;max-width:340px;text-align:center}.cta.secondary{margin-left:auto}}
 
-  /* SI Rebuild before/after sliders */
+  /* SI Rebuild panel mockup + gallery + lightbox */
   .baSection{padding:72px 0 20px}
-  .baGroup{max-width:800px;margin:44px auto 6px;color:#ffb37e!important;letter-spacing:.04em;text-transform:uppercase;font-size:15px}
-  .baCard{margin:22px auto 34px;max-width:800px}
-  .baTitle{margin:0 0 10px;font-size:22px}
-  .baCard p{color:#c9c9d1;margin:10px 2px;line-height:1.55}
+  .siPanel{width:min(420px,100%);margin:36px auto 8px;background:#2a2a2a;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px;font-size:12px;color:#e8e8e8;box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 90px rgba(47,123,255,.22);text-align:left}
+  .siPanel .psec{margin-top:0}
+  .siPrompt{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:7px 9px;color:rgba(255,255,255,.55);margin:6px 0}
+  .siSelect{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:4px;padding:7px 10px;margin:6px 0;font-size:13px}
+  .siHint{color:#d8d8de;line-height:1.5;margin:10px 2px;font-size:12.5px}
+  .siPanel .pbtn{height:28px;padding:3px 12px;font-size:12.5px}
+  .siPanel .pbtn.primary{font-weight:700}
+  .siStatus{background:rgba(45,108,223,.22);border-top:1px solid rgba(45,108,223,.6);padding:6px 9px;margin:8px -8px -8px;border-radius:0 0 10px 10px}
+  .baGroup{max-width:1120px;margin:40px auto 14px;color:#ffb37e!important;letter-spacing:.04em;text-transform:uppercase;font-size:15px}
+  .baGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;max-width:1120px;margin:0 auto}
+  .baThumb{display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;color:#eef2f8;font:inherit;transition:border-color .2s,transform .2s}
+  .baThumb:hover,.baThumb:focus-visible{border-color:rgba(255,138,61,.65);transform:translateY(-2px);outline:none}
+  .baThumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#222}
+  .baThumb .tLabel{display:block;padding:12px 14px 4px;font-weight:800;font-size:15px;line-height:1.3}
+  .baThumb .tCap{display:block;padding:0 14px 14px;color:#b9b9c4;font-size:13px;line-height:1.45}
+  .baThumb .tView{display:block;padding:0 14px 14px;color:#7fb0ff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
   .ba{position:relative;max-width:800px;max-height:800px;margin:0 auto;overflow:hidden;border-radius:14px;background:#222;touch-action:none;user-select:none}
   .ba img{display:block;width:100%;height:auto;max-width:800px;max-height:800px}
   .ba .before-wrap{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
@@ -113,6 +125,18 @@
   .ba .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
   .ba .handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#111;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900}
   .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .baLightbox{position:fixed;inset:0;z-index:999;background:rgba(4,6,10,.92);display:none;align-items:center;justify-content:center;padding:18px}
+  .baLightbox.open{display:flex}
+  .baDialog{max-width:860px;width:100%;text-align:center}
+  .baDialog h3{margin:0 48px 6px;font-size:24px}
+  .baDialog p{color:#c9c9d1;margin:12px auto 0;line-height:1.55;max-width:640px}
+  .baCount{color:#ffb37e;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  .baNav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,24,34,.85);color:#fff;font-size:26px;cursor:pointer;line-height:1}
+  .baNav:hover{border-color:#ff8a3d}
+  .baPrev{left:16px}.baNext{right:16px}
+  .baClose{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,24,34,.85);color:#fff;font-size:24px;cursor:pointer;line-height:1}
+  .baClose:hover{border-color:#ff8a3d}
+  @media(max-width:640px){.baGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.baNav{width:40px;height:40px}.baPrev{left:6px}.baNext{right:6px}.baDialog h3{font-size:20px}}
   .pricing{text-align:center;padding:72px 20px;border-top:1px solid rgba(255,255,255,.07)}
   .priceBig{font-size:clamp(2.6rem,6vw,4rem);font-weight:900;color:#fff;line-height:1;margin:18px 0 6px}
   .priceBig span{font-size:1.1rem;opacity:.7;font-weight:700}
@@ -180,113 +204,62 @@
     <section class="baSection" id="si-rebuild">
       <div class="fnum" style="text-align:center">SI Rebuild &middot; Before / After</div>
       <h2 class="section">Local Super Intelligence Rebuild</h2>
-      <p class="sub">On your machine. No credits. No uploads. Select the problem, describe the fix — <b>Fast Rebuild (recommended)</b> for the edit in seconds, Quality 2x / 3x / 4x when the file has to grow. Drag each slider to compare, from simple fixes to complex rebuilds. Every rebuild lands on its own masked layer: keep it, dial it back, or throw it away.</p>
-<h3 class="baGroup">Simple fixes</h3><section class="baCard"><h4 class="baTitle">Stray hair across the face</h4>
-<div class="ba" style="--pos:50%;width:min(100%,800px)">
-<img class="after" loading="lazy" src="images/retouch-kit/01-stray-hair-after.jpg" alt="Stray hair across the face after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/01-stray-hair-before.jpg" alt="Stray hair across the face before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Stray hair across the face">
-</div><p>Strands gone. Skin texture intact.</p></section><section class="baCard"><h4 class="baTitle">Acne marks, cleared</h4>
-<div class="ba" style="--pos:50%;width:min(100%,800px)">
-<img class="after" loading="lazy" src="images/retouch-kit/02-acne-after.jpg" alt="Acne marks, cleared after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/02-acne-before.jpg" alt="Acne marks, cleared before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Acne marks, cleared">
-</div><p>Texture and identity untouched.</p></section><section class="baCard"><h4 class="baTitle">Severe acne and scarring</h4>
-<div class="ba" style="--pos:50%;width:min(100%,533px)">
-<img class="after" loading="lazy" src="images/retouch-kit/03-severe-acne-after.jpg" alt="Severe acne and scarring after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/03-severe-acne-before.jpg" alt="Severe acne and scarring before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Severe acne and scarring">
-</div><p>The hardest skin test. Pores still real.</p></section><section class="baCard"><h4 class="baTitle">Age spots and deep lines, calmed</h4>
-<div class="ba" style="--pos:50%;width:min(100%,800px)">
-<img class="after" loading="lazy" src="images/retouch-kit/04-elderly-woman-after.jpg" alt="Age spots and deep lines, calmed after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/04-elderly-woman-before.jpg" alt="Age spots and deep lines, calmed before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Age spots and deep lines, calmed">
-</div><p>Character kept. Nothing erased.</p></section><section class="baCard"><h4 class="baTitle">Weathered skin, softened</h4>
-<div class="ba" style="--pos:50%;width:min(100%,593px)">
-<img class="after" loading="lazy" src="images/retouch-kit/05-elderly-man-after.jpg" alt="Weathered skin, softened after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/05-elderly-man-before.jpg" alt="Weathered skin, softened before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Weathered skin, softened">
-</div><p>Spots and redness calmed, beard protected.</p></section><h3 class="baGroup">Shadow and reflection</h3><section class="baCard"><h4 class="baTitle">Leaf shadow on a face</h4>
-<div class="ba" style="--pos:50%;width:min(100%,530px)">
-<img class="after" loading="lazy" src="images/retouch-kit/06-shadow-after.jpg" alt="Leaf shadow on a face after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/06-shadow-before.jpg" alt="Leaf shadow on a face before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Leaf shadow on a face">
-</div><p>Fern pattern gone, face readable again.</p></section><section class="baCard"><h4 class="baTitle">Reflection out of eyeglasses</h4>
-<div class="ba" style="--pos:50%;width:min(100%,800px)">
-<img class="after" loading="lazy" src="images/retouch-kit/07-eyeglass-after.jpg" alt="Reflection out of eyeglasses after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/07-eyeglass-before.jpg" alt="Reflection out of eyeglasses before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Reflection out of eyeglasses">
-</div><p>Eyes back behind the lenses.</p></section><h3 class="baGroup">Removal</h3><section class="baCard"><h4 class="baTitle">Full tattoo, removed</h4>
-<div class="ba" style="--pos:50%;width:min(100%,533px)">
-<img class="after" loading="lazy" src="images/retouch-kit/08-tattoo-after.jpg" alt="Full tattoo, removed after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/08-tattoo-before.jpg" alt="Full tattoo, removed before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Full tattoo, removed">
-</div><p>Clean arm, lighting matched.</p></section><section class="baCard"><h4 class="baTitle">Stranger and footprints, gone</h4>
-<div class="ba" style="--pos:50%;width:min(100%,800px)">
-<img class="after" loading="lazy" src="images/retouch-kit/09-beach-after.jpg" alt="Stranger and footprints, gone after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/09-beach-before.jpg" alt="Stranger and footprints, gone before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Stranger and footprints, gone">
-</div><p>An empty beach again.</p></section><section class="baCard"><h4 class="baTitle">A whole crowd, rebuilt street</h4>
-<div class="ba" style="--pos:50%;width:min(100%,800px)">
-<img class="after" loading="lazy" src="images/retouch-kit/10-crowd-after.jpg" alt="A whole crowd, rebuilt street after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/10-crowd-before.jpg" alt="A whole crowd, rebuilt street before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: A whole crowd, rebuilt street">
-</div><p>Crowd gone, street reconstructed underneath.</p></section><h3 class="baGroup">Wires and signs</h3><section class="baCard"><h4 class="baTitle">Tram wires over a city street</h4>
-<div class="ba" style="--pos:50%;width:min(100%,800px)">
-<img class="after" loading="lazy" src="images/retouch-kit/11-tram-wires-after.jpg" alt="Tram wires over a city street after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/11-tram-wires-before.jpg" alt="Tram wires over a city street before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Tram wires over a city street">
-</div><p>Wires crossing rooftops and sky, gone.</p></section><section class="baCard"><h4 class="baTitle">Sign pole covering half a facade</h4>
-<div class="ba" style="--pos:50%;width:min(100%,800px)">
-<img class="after" loading="lazy" src="images/retouch-kit/12-sign-pole-after.jpg" alt="Sign pole covering half a facade after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/12-sign-pole-before.jpg" alt="Sign pole covering half a facade before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Sign pole covering half a facade">
-</div><p>Rebuilt window by window, in perspective.</p></section><h3 class="baGroup">Complex rebuilds</h3><section class="baCard"><h4 class="baTitle">Red-brick facade rebuild</h4>
-<div class="ba" style="--pos:50%;width:min(100%,533px)">
-<img class="after" loading="lazy" src="images/retouch-kit/13-facade-after.jpg" alt="Red-brick facade rebuild after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/13-facade-before.jpg" alt="Red-brick facade rebuild before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Red-brick facade rebuild">
-</div><p>Sign removed, brick courses and windows intact.</p></section><section class="baCard"><h4 class="baTitle">Pole and a rat&#x27;s nest of wire</h4>
-<div class="ba" style="--pos:50%;width:min(100%,800px)">
-<img class="after" loading="lazy" src="images/retouch-kit/14-pole-after.jpg" alt="Pole and a rat&#x27;s nest of wire after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/14-pole-before.jpg" alt="Pole and a rat&#x27;s nest of wire before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Pole and a rat&#x27;s nest of wire">
-</div><p>Gone — building, sky and trees reconstructed.</p></section><section class="baCard"><h4 class="baTitle">Landscape, cleaned</h4>
-<div class="ba" style="--pos:50%;width:min(100%,800px)">
-<img class="after" loading="lazy" src="images/retouch-kit/15-landscape-after.jpg" alt="Landscape, cleaned after">
-<div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/15-landscape-before.jpg" alt="Landscape, cleaned before"></div>
-<span class="tag left">Before</span><span class="tag right">After</span>
-<div class="handle" aria-hidden="true"><span>&#8596;</span></div>
-<input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Landscape, cleaned">
-</div><p>Water and reflections seamless.</p></section>
+      <p class="sub">On your machine. No credits. No uploads. Select the problem, describe the fix — <b>Fast Rebuild (recommended)</b> for the edit in seconds, Quality 2x / 3x / 4x when the file has to grow. Click any example and drag the slider to compare, from simple fixes to complex rebuilds. Every rebuild lands on its own masked layer: keep it, dial it back, or throw it away.</p>
+      <div class="siPanel" aria-label="SI Rebuild section of the AC Retouch Kit panel">
+        <div class="psec open"><span>SI Rebuild</span><span class="pchev">▾</span></div>
+        <div class="pbody">
+          <div class="siPrompt">Describe the fix&hellip;</div>
+          <div class="siSelect"><span>Fast Rebuild (recommended)</span><span aria-hidden="true">▾</span></div>
+          <div class="prow"><span class="pbtn">Check Server</span><span class="pbtn primary">SI Rebuild Selection</span><span class="pbtn">Cancel</span></div>
+          <div class="siSelect"><span>Quality 4x</span><span aria-hidden="true">▾</span></div>
+          <p class="siHint">Enhance Layer = same size, sharper layer. Upscale Document = true enlargement, new bigger file. Quality 2x / 3x / 4x.</p>
+          <div class="prow"><span class="pbtn">Enhance Layer 4x</span><span class="pbtn">Upscale Document 4x</span></div>
+          <div class="prow"><span class="pbtn">Download Models (~12.6 GB)</span><span class="pbtn">Setup Guide</span></div>
+          <div class="siStatus">Ready. Select the problem, describe the fix.</div>
+        </div>
+      </div>
+<h3 class="baGroup">Simple fixes</h3><div class="baGrid">
+<button type="button" class="baThumb" data-ba-index="0" data-title="Stray hair across the face" data-caption="Strands gone. Skin texture intact." data-before="images/retouch-kit/01-stray-hair-before.jpg" data-after="images/retouch-kit/01-stray-hair-after.jpg" aria-label="View before and after: Stray hair across the face"><img loading="lazy" src="images/retouch-kit/01-stray-hair-after.jpg" alt="Stray hair across the face after"><span class="tLabel">Stray hair across the face</span><span class="tCap">Strands gone. Skin texture intact.</span><span class="tView">Before / After &#8596;</span></button>
+<button type="button" class="baThumb" data-ba-index="1" data-title="Acne marks, cleared" data-caption="Texture and identity untouched." data-before="images/retouch-kit/02-acne-before.jpg" data-after="images/retouch-kit/02-acne-after.jpg" aria-label="View before and after: Acne marks, cleared"><img loading="lazy" src="images/retouch-kit/02-acne-after.jpg" alt="Acne marks, cleared after"><span class="tLabel">Acne marks, cleared</span><span class="tCap">Texture and identity untouched.</span><span class="tView">Before / After &#8596;</span></button>
+<button type="button" class="baThumb" data-ba-index="2" data-title="Severe acne and scarring" data-caption="The hardest skin test. Pores still real." data-before="images/retouch-kit/03-severe-acne-before.jpg" data-after="images/retouch-kit/03-severe-acne-after.jpg" aria-label="View before and after: Severe acne and scarring"><img loading="lazy" src="images/retouch-kit/03-severe-acne-after.jpg" alt="Severe acne and scarring after"><span class="tLabel">Severe acne and scarring</span><span class="tCap">The hardest skin test. Pores still real.</span><span class="tView">Before / After &#8596;</span></button>
+<button type="button" class="baThumb" data-ba-index="3" data-title="Age spots and deep lines, calmed" data-caption="Character kept. Nothing erased." data-before="images/retouch-kit/04-elderly-woman-before.jpg" data-after="images/retouch-kit/04-elderly-woman-after.jpg" aria-label="View before and after: Age spots and deep lines, calmed"><img loading="lazy" src="images/retouch-kit/04-elderly-woman-after.jpg" alt="Age spots and deep lines, calmed after"><span class="tLabel">Age spots and deep lines, calmed</span><span class="tCap">Character kept. Nothing erased.</span><span class="tView">Before / After &#8596;</span></button>
+<button type="button" class="baThumb" data-ba-index="4" data-title="Weathered skin, softened" data-caption="Spots and redness calmed, beard protected." data-before="images/retouch-kit/05-elderly-man-before.jpg" data-after="images/retouch-kit/05-elderly-man-after.jpg" aria-label="View before and after: Weathered skin, softened"><img loading="lazy" src="images/retouch-kit/05-elderly-man-after.jpg" alt="Weathered skin, softened after"><span class="tLabel">Weathered skin, softened</span><span class="tCap">Spots and redness calmed, beard protected.</span><span class="tView">Before / After &#8596;</span></button>
+</div>
+<h3 class="baGroup">Shadow and reflection</h3><div class="baGrid">
+<button type="button" class="baThumb" data-ba-index="5" data-title="Leaf shadow on a face" data-caption="Fern pattern gone, face readable again." data-before="images/retouch-kit/06-shadow-before.jpg" data-after="images/retouch-kit/06-shadow-after.jpg" aria-label="View before and after: Leaf shadow on a face"><img loading="lazy" src="images/retouch-kit/06-shadow-after.jpg" alt="Leaf shadow on a face after"><span class="tLabel">Leaf shadow on a face</span><span class="tCap">Fern pattern gone, face readable again.</span><span class="tView">Before / After &#8596;</span></button>
+<button type="button" class="baThumb" data-ba-index="6" data-title="Reflection out of eyeglasses" data-caption="Eyes back behind the lenses." data-before="images/retouch-kit/07-eyeglass-before.jpg" data-after="images/retouch-kit/07-eyeglass-after.jpg" aria-label="View before and after: Reflection out of eyeglasses"><img loading="lazy" src="images/retouch-kit/07-eyeglass-after.jpg" alt="Reflection out of eyeglasses after"><span class="tLabel">Reflection out of eyeglasses</span><span class="tCap">Eyes back behind the lenses.</span><span class="tView">Before / After &#8596;</span></button>
+</div>
+<h3 class="baGroup">Removal</h3><div class="baGrid">
+<button type="button" class="baThumb" data-ba-index="7" data-title="Full tattoo, removed" data-caption="Clean arm, lighting matched." data-before="images/retouch-kit/08-tattoo-before.jpg" data-after="images/retouch-kit/08-tattoo-after.jpg" aria-label="View before and after: Full tattoo, removed"><img loading="lazy" src="images/retouch-kit/08-tattoo-after.jpg" alt="Full tattoo, removed after"><span class="tLabel">Full tattoo, removed</span><span class="tCap">Clean arm, lighting matched.</span><span class="tView">Before / After &#8596;</span></button>
+<button type="button" class="baThumb" data-ba-index="8" data-title="Stranger and footprints, gone" data-caption="An empty beach again." data-before="images/retouch-kit/09-beach-before.jpg" data-after="images/retouch-kit/09-beach-after.jpg" aria-label="View before and after: Stranger and footprints, gone"><img loading="lazy" src="images/retouch-kit/09-beach-after.jpg" alt="Stranger and footprints, gone after"><span class="tLabel">Stranger and footprints, gone</span><span class="tCap">An empty beach again.</span><span class="tView">Before / After &#8596;</span></button>
+<button type="button" class="baThumb" data-ba-index="9" data-title="A whole crowd, rebuilt street" data-caption="Crowd gone, street reconstructed underneath." data-before="images/retouch-kit/10-crowd-before.jpg" data-after="images/retouch-kit/10-crowd-after.jpg" aria-label="View before and after: A whole crowd, rebuilt street"><img loading="lazy" src="images/retouch-kit/10-crowd-after.jpg" alt="A whole crowd, rebuilt street after"><span class="tLabel">A whole crowd, rebuilt street</span><span class="tCap">Crowd gone, street reconstructed underneath.</span><span class="tView">Before / After &#8596;</span></button>
+</div>
+<h3 class="baGroup">Wires and signs</h3><div class="baGrid">
+<button type="button" class="baThumb" data-ba-index="10" data-title="Tram wires over a city street" data-caption="Wires crossing rooftops and sky, gone." data-before="images/retouch-kit/11-tram-wires-before.jpg" data-after="images/retouch-kit/11-tram-wires-after.jpg" aria-label="View before and after: Tram wires over a city street"><img loading="lazy" src="images/retouch-kit/11-tram-wires-after.jpg" alt="Tram wires over a city street after"><span class="tLabel">Tram wires over a city street</span><span class="tCap">Wires crossing rooftops and sky, gone.</span><span class="tView">Before / After &#8596;</span></button>
+<button type="button" class="baThumb" data-ba-index="11" data-title="Sign pole covering half a facade" data-caption="Rebuilt window by window, in perspective." data-before="images/retouch-kit/12-sign-pole-before.jpg" data-after="images/retouch-kit/12-sign-pole-after.jpg" aria-label="View before and after: Sign pole covering half a facade"><img loading="lazy" src="images/retouch-kit/12-sign-pole-after.jpg" alt="Sign pole covering half a facade after"><span class="tLabel">Sign pole covering half a facade</span><span class="tCap">Rebuilt window by window, in perspective.</span><span class="tView">Before / After &#8596;</span></button>
+</div>
+<h3 class="baGroup">Complex rebuilds</h3><div class="baGrid">
+<button type="button" class="baThumb" data-ba-index="12" data-title="Red-brick facade rebuild" data-caption="Sign removed, brick courses and windows intact." data-before="images/retouch-kit/13-facade-before.jpg" data-after="images/retouch-kit/13-facade-after.jpg" aria-label="View before and after: Red-brick facade rebuild"><img loading="lazy" src="images/retouch-kit/13-facade-after.jpg" alt="Red-brick facade rebuild after"><span class="tLabel">Red-brick facade rebuild</span><span class="tCap">Sign removed, brick courses and windows intact.</span><span class="tView">Before / After &#8596;</span></button>
+<button type="button" class="baThumb" data-ba-index="13" data-title="Pole and a rat&#x27;s nest of wire" data-caption="Gone — building, sky and trees reconstructed." data-before="images/retouch-kit/14-pole-before.jpg" data-after="images/retouch-kit/14-pole-after.jpg" aria-label="View before and after: Pole and a rat&#x27;s nest of wire"><img loading="lazy" src="images/retouch-kit/14-pole-after.jpg" alt="Pole and a rat&#x27;s nest of wire after"><span class="tLabel">Pole and a rat&#x27;s nest of wire</span><span class="tCap">Gone — building, sky and trees reconstructed.</span><span class="tView">Before / After &#8596;</span></button>
+<button type="button" class="baThumb" data-ba-index="14" data-title="Landscape, cleaned" data-caption="Water and reflections seamless." data-before="images/retouch-kit/15-landscape-before.jpg" data-after="images/retouch-kit/15-landscape-after.jpg" aria-label="View before and after: Landscape, cleaned"><img loading="lazy" src="images/retouch-kit/15-landscape-after.jpg" alt="Landscape, cleaned after"><span class="tLabel">Landscape, cleaned</span><span class="tCap">Water and reflections seamless.</span><span class="tView">Before / After &#8596;</span></button>
+</div>
+      <div class="baLightbox" id="baLightbox" role="dialog" aria-modal="true" aria-labelledby="baLightTitle" hidden>
+        <button type="button" class="baClose" id="baClose" aria-label="Close">&#10005;</button>
+        <button type="button" class="baNav baPrev" id="baPrev" aria-label="Previous example">&#8249;</button>
+        <div class="baDialog">
+          <div class="baCount" id="baCount"></div>
+          <h3 id="baLightTitle"></h3>
+          <div class="ba" id="baStage" style="--pos:50%">
+            <img class="after" id="baAfter" alt="">
+            <div class="before-wrap"><img class="before" id="baBefore" alt=""></div>
+            <span class="tag left">Before</span><span class="tag right">After</span>
+            <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
+            <input type="range" id="baRange" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after">
+          </div>
+          <p id="baCaption"></p>
+        </div>
+        <button type="button" class="baNav baNext" id="baNext" aria-label="Next example">&#8250;</button>
+      </div>
 
       <p class="sub">Before/after examples from licensed test photography.</p>
     </section>
@@ -477,14 +450,53 @@
   <p><a href="https://www.acolomba.com">acolomba.com</a> &middot; <a href="mailto:getantonio@gmail.com">getantonio@gmail.com</a></p>
 </footer>
 <script>
-document.querySelectorAll('.ba').forEach(function(ba){
-  var r=ba.querySelector('input');
-  function set(){ba.style.setProperty('--pos',r.value+'%');}
-  r.addEventListener('input',set); set();
-  ba.addEventListener('pointerdown',function(e){try{ba.setPointerCapture(e.pointerId);}catch(err){}move(e);});
-  ba.addEventListener('pointermove',function(e){if(e.buttons)move(e);});
-  function move(e){var b=ba.getBoundingClientRect();var v=Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100));r.value=v;set();}
-});
+(function(){
+  var thumbs=[].slice.call(document.querySelectorAll('.baThumb'));
+  var box=document.getElementById('baLightbox'),stage=document.getElementById('baStage'),
+      after=document.getElementById('baAfter'),before=document.getElementById('baBefore'),
+      range=document.getElementById('baRange'),title=document.getElementById('baLightTitle'),
+      cap=document.getElementById('baCaption'),count=document.getElementById('baCount'),
+      idx=0,lastFocus=null;
+  function setPos(){stage.style.setProperty('--pos',range.value+'%');}
+  function fit(){
+    if(!after.naturalWidth)return;
+    var availW=Math.min(800,window.innerWidth-110),availH=Math.min(800,window.innerHeight*0.66);
+    var scale=Math.min(availW/after.naturalWidth,availH/after.naturalHeight,1);
+    stage.style.width=Math.round(after.naturalWidth*scale)+'px';
+  }
+  function show(i){
+    idx=(i+thumbs.length)%thumbs.length;
+    var t=thumbs[idx];
+    title.textContent=t.getAttribute('data-title');
+    cap.textContent=t.getAttribute('data-caption');
+    count.textContent=(idx+1)+' / '+thumbs.length;
+    range.value=50;setPos();
+    after.alt=t.getAttribute('data-title')+' after';
+    before.alt=t.getAttribute('data-title')+' before';
+    before.src=t.getAttribute('data-before');
+    after.onload=fit;
+    after.src=t.getAttribute('data-after');
+    if(after.complete)fit();
+  }
+  function open(i){lastFocus=document.activeElement;box.hidden=false;box.classList.add('open');document.body.style.overflow='hidden';show(i);document.getElementById('baClose').focus();}
+  function close(){box.classList.remove('open');box.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+  thumbs.forEach(function(t,i){t.addEventListener('click',function(){open(i);});});
+  document.getElementById('baClose').addEventListener('click',close);
+  document.getElementById('baPrev').addEventListener('click',function(){show(idx-1);});
+  document.getElementById('baNext').addEventListener('click',function(){show(idx+1);});
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){
+    if(box.hidden)return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+  });
+  window.addEventListener('resize',function(){if(!box.hidden)fit();});
+  range.addEventListener('input',setPos);setPos();
+  stage.addEventListener('pointerdown',function(e){try{stage.setPointerCapture(e.pointerId);}catch(err){}move(e);});
+  stage.addEventListener('pointermove',function(e){if(e.buttons)move(e);});
+  function move(e){var b=stage.getBoundingClientRect();range.value=Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100));setPos();}
+})();
 </script>
 <script>
 (function(){try{var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:0,rootMargin:'0px 0px -5% 0px'});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500);}catch(e){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});}})();
