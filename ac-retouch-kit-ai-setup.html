@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AC Retouch Kit — AI Fill (Local) Setup Guide</title>
-<meta name="description" content="Set up AC Retouch Kit AI Fill (Local): install ComfyUI, download the FLUX.2 Klein 4B model files, and run credit-free generative fill with automatic tiling inside Photoshop.">
+<title>AC Retouch Kit — SI Rebuild Setup Guide</title>
+<meta name="description" content="Set up AC Retouch Kit SI Rebuild — Local Super Intelligence Rebuild inside Photoshop: install the local engine and model files, then run credit-free rebuilds on your own machine.">
 <meta name="theme-color" content="#0b0e14">
 <link rel="canonical" href="https://www.acolomba.com/ac-retouch-kit-ai-setup.html">
-<meta property="og:title" content="AC Retouch Kit — AI Fill (Local) Setup Guide">
+<meta property="og:title" content="AC Retouch Kit — SI Rebuild Setup Guide">
 <meta property="og:description" content="Install ComfyUI + FLUX.2 Klein models and run credit-free generative fill with print-resolution tiling in Photoshop.">
 <meta property="og:url" content="https://www.acolomba.com/ac-retouch-kit-ai-setup.html">
 <meta property="og:type" content="website">
@@ -117,10 +117,10 @@
 <body>
 <main class="guide">
   <p class="kicker">AC Retouch Kit &middot; Version 3.13</p>
-  <h1>AI Fill (Local) Setup Guide</h1>
+  <h1>SI Rebuild Setup Guide</h1>
   <p>Free generative fill inside Photoshop, no Adobe credits. The panel sends your selection to <strong>ComfyUI</strong> running on your own machine with <strong>FLUX.2 Klein 4B</strong> (Apache-2.0, commercial-safe). Big selections auto-tile with feathered overlaps, so print-resolution files work past Adobe&rsquo;s 2048px generation cap. Nothing leaves your computer.</p>
   <p>The same panel works everywhere — Windows PC, MacBook, studio Mac. Only the ComfyUI install differs; the panel auto-picks tile size from the GPU it finds (Tier: Auto), or set Small / Medium / Large yourself.</p>
-  <div class="callout"><strong>First time?</strong> Install ComfyUI (step 1), download the four model files (step 2), start ComfyUI, then in the panel open <strong>AI Fill (Local)</strong> and hit <strong>Check Server</strong>. The server address is <code>http://localhost:8188</code>.</div>
+  <div class="callout"><strong>First time?</strong> Install ComfyUI (step 1), download the four model files (step 2), start ComfyUI, then in the panel open <strong>SI Rebuild</strong> and hit <strong>Check Server</strong>. The server address is <code>http://localhost:8188</code>.</div>
 
   <h2>1. Install ComfyUI</h2>
   <p><strong>Windows PC (NVIDIA, e.g. GTX 2070 8GB):</strong> Download the ComfyUI portable (NVIDIA) build from <a href="https://github.com/comfyanonymous/ComfyUI/releases" target="_blank" rel="noopener">github.com/comfyanonymous/ComfyUI/releases</a> — unzip anywhere, run <code>run_nvidia_gpu.bat</code>. It serves at <code>http://localhost:8188</code>. The portable build needs no installer and can live on an external drive.</p>
@@ -134,7 +134,7 @@ python main.py</code></pre>
   <p>Apple Silicon uses MPS automatically. Update ComfyUI to a current build — Klein needs the FLUX.2 core nodes (ComfyUI 0.9+; newer is better).</p>
 
   <h2>2. Download the four model files (~12.6 GB total)</h2>
-  <div class="callout"><strong>Easy path (v3.13+):</strong> in Photoshop open <strong>AI Fill (Local)</strong> and hit <strong>Download Models</strong>. Pick your ComfyUI <code>models</code> folder (ComfyUI Desktop: <code>ComfyUI-Shared/models</code>; picking the ComfyUI root works too). All four files download from Hugging Face into the right subfolders with progress in the status line — Macs get the full-precision model automatically, Windows/NVIDIA gets fp8. Restart ComfyUI afterward, then <strong>Check Server</strong>.</div>
+  <div class="callout"><strong>Easy path (v3.13+):</strong> in Photoshop open <strong>SI Rebuild</strong> and hit <strong>Download Models</strong>. Pick your ComfyUI <code>models</code> folder (ComfyUI Desktop: <code>ComfyUI-Shared/models</code>; picking the ComfyUI root works too). All four files download from Hugging Face into the right subfolders with progress in the status line — Macs get the full-precision model automatically, Windows/NVIDIA gets fp8. Restart ComfyUI afterward, then <strong>Check Server</strong>.</div>
   <p>Where the files land:</p>
   <pre><code>ComfyUI/
 └── models/
@@ -158,7 +158,7 @@ python main.py</code></pre>
   </table>
   <ul>
     <li>The panel accepts either diffusion file and picks whichever it finds — download the fp8 one for NVIDIA, the full one for Mac.</li>
-    <li>RealESRGAN powers Preview-mode upscale and the <strong>Upscale Layer 2x</strong> button. Without it, Preview falls back to bilinear (the status line says so) and AI Fill still works — <strong>Check Server</strong> names the upscaler as found or missing. A <code>RealESRGAN_x4plus.pth</code> in <code>upscale_models</code> also works.</li>
+    <li>The quality model powers Fast Rebuild finishing and the <strong>Upscale Layer</strong> button (Quality 2x / 3x / 4x, default 4x). Without it, Fast Rebuild falls back to a basic resize (the status line says so) and SI Rebuild still works — <strong>Check Server</strong> names the upscaler as found or missing. A <code>RealESRGAN_x4plus.pth</code> in <code>upscale_models</code> also works.</li>
     <li><code>flux2-vae.safetensors</code> is NOT the Flux.1 <code>ae.safetensors</code> — the wrong VAE is the classic Klein failure.</li>
     <li>Do not use Flux Fill (<code>flux1-fill-dev</code>): strong inpainting, but a non-commercial license. Klein is the commercial-safe default.</li>
     <li>8GB NVIDIA cards: the fp8 model + Qwen encoder will offload to system RAM between stages. The first tile is slow (model loading); later tiles are faster. If you hit out-of-memory, set Tier to Small and close other GPU apps.</li>
@@ -169,8 +169,8 @@ python main.py</code></pre>
   <ol>
     <li>Start ComfyUI and confirm <code>http://localhost:8188</code> opens in a browser.</li>
     <li>Quit Photoshop, install AC Retouch Kit v3.13 (manual installer or .ccx), reopen Photoshop.</li>
-    <li>Open the <strong>AI Fill (Local)</strong> section and hit <strong>Check Server</strong>. The status should name your GPU, tier, and &ldquo;Models found&rdquo;. If it lists MISSING MODELS, the files are in the wrong folders — fix and re-check.</li>
-    <li>Open a test image, make a small selection (under ~800px), leave the prompt empty (= remove object) or type what should be there, and hit <strong>AI Fill Selection</strong>. The result lands as a new &ldquo;AI Fill&rdquo; layer masked to your selection. Originals untouched.</li>
+    <li>Open the <strong>SI Rebuild</strong> section and hit <strong>Check Server</strong>. The status should name your GPU, tier, and &ldquo;Models found&rdquo;. If it lists MISSING MODELS, the files are in the wrong folders — fix and re-check.</li>
+    <li>Open a test image, make a small selection (under ~800px), leave the prompt empty (= remove object) or type what should be there, and hit <strong>SI Rebuild Selection</strong> (mode: <strong>Fast Rebuild (recommended)</strong>; Tiled is experimental with varied results). The result lands as a new &ldquo;SI Rebuild Fast&rdquo; layer masked to your selection. Originals untouched.</li>
     <li>Then select something big (over 1024px on an 8GB card) and watch the status count tiles — that&rsquo;s the tiling path for print files.</li>
   </ol>
 
@@ -190,7 +190,7 @@ python main.py</code></pre>
     <li><a href="https://docs.comfy.org/tutorials/flux/flux-2-klein" target="_blank" rel="noopener">ComfyUI FLUX.2 Klein tutorial + model files</a></li>
     <li><a href="https://developer.adobe.com/uxp/guides/how-to/recipes/network/" target="_blank" rel="noopener">Adobe UXP network permission shape</a></li>
   </ul>
-  <p style="margin-top:36px"><a class="cta" href="ac-retouch-kit.html">Back to AC Retouch Kit</a> <a class="cta secondary" href="ac-retouch-kit-prompts.html">AI Fill Prompt Cookbook</a></p>
+  <p style="margin-top:36px"><a class="cta" href="ac-retouch-kit.html">Back to AC Retouch Kit</a> <a class="cta secondary" href="ac-retouch-kit-prompts.html">SI Rebuild Prompt Cookbook</a></p>
 </main>
 <footer>
   <p>AC Retouch Kit by Antonio Colomba — high-end retoucher, New York.</p>
