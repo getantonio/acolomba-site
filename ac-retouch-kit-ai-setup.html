@@ -120,7 +120,7 @@
   <h1>AI Fill (Local) Setup Guide</h1>
   <p>Free generative fill inside Photoshop, no Adobe credits. The panel sends your selection to <strong>ComfyUI</strong> running on your own machine with <strong>FLUX.2 Klein 4B</strong> (Apache-2.0, commercial-safe). Big selections auto-tile with feathered overlaps, so print-resolution files work past Adobe&rsquo;s 2048px generation cap. Nothing leaves your computer.</p>
   <p>The same panel works everywhere — Windows PC, MacBook, studio Mac. Only the ComfyUI install differs; the panel auto-picks tile size from the GPU it finds (Tier: Auto), or set Small / Medium / Large yourself.</p>
-  <div class="callout"><strong>First time?</strong> Install ComfyUI (step 1), download the three model files (step 2), start ComfyUI, then in the panel open <strong>AI Fill (Local)</strong> and hit <strong>Check Server</strong>. The server address is <code>http://localhost:8188</code>.</div>
+  <div class="callout"><strong>First time?</strong> Install ComfyUI (step 1), download the four model files (step 2), start ComfyUI, then in the panel open <strong>AI Fill (Local)</strong> and hit <strong>Check Server</strong>. The server address is <code>http://localhost:8188</code>.</div>
 
   <h2>1. Install ComfyUI</h2>
   <p><strong>Windows PC (NVIDIA, e.g. GTX 2070 8GB):</strong> Download the ComfyUI portable (NVIDIA) build from <a href="https://github.com/comfyanonymous/ComfyUI/releases" target="_blank" rel="noopener">github.com/comfyanonymous/ComfyUI/releases</a> — unzip anywhere, run <code>run_nvidia_gpu.bat</code>. It serves at <code>http://localhost:8188</code>. The portable build needs no installer and can live on an external drive.</p>
@@ -133,8 +133,8 @@ pip install -r requirements.txt
 python main.py</code></pre>
   <p>Apple Silicon uses MPS automatically. Update ComfyUI to a current build — Klein needs the FLUX.2 core nodes (ComfyUI 0.9+; newer is better).</p>
 
-  <h2>2. Download the three model files (~12.5 GB total)</h2>
-  <div class="callout"><strong>Easy path (v3.13+):</strong> in Photoshop open <strong>AI Fill (Local)</strong> and hit <strong>Download Models</strong>. Pick your ComfyUI <code>models</code> folder (ComfyUI Desktop: <code>ComfyUI-Shared/models</code>; picking the ComfyUI root works too). All three files download from Hugging Face into the right subfolders with progress in the status line — Macs get the full-precision model automatically, Windows/NVIDIA gets fp8. Restart ComfyUI afterward, then <strong>Check Server</strong>.</div>
+  <h2>2. Download the four model files (~12.6 GB total)</h2>
+  <div class="callout"><strong>Easy path (v3.13+):</strong> in Photoshop open <strong>AI Fill (Local)</strong> and hit <strong>Download Models</strong>. Pick your ComfyUI <code>models</code> folder (ComfyUI Desktop: <code>ComfyUI-Shared/models</code>; picking the ComfyUI root works too). All four files download from Hugging Face into the right subfolders with progress in the status line — Macs get the full-precision model automatically, Windows/NVIDIA gets fp8. Restart ComfyUI afterward, then <strong>Check Server</strong>.</div>
   <p>Where the files land:</p>
   <pre><code>ComfyUI/
 └── models/
@@ -143,8 +143,10 @@ python main.py</code></pre>
     │   └── flux-2-klein-4b.safetensors       (Mac, full precision)
     ├── text_encoders/
     │   └── qwen_3_4b.safetensors
-    └── vae/
-        └── flux2-vae.safetensors</code></pre>
+    ├── vae/
+    │   └── flux2-vae.safetensors
+    └── upscale_models/
+        └── RealESRGAN_x4plus.safetensors</code></pre>
   <p><strong>Manual path:</strong> download each file (direct links) and move it into the folder shown.</p>
   <table>
     <tr><th>File</th><th>Put in</th><th>Source</th></tr>
@@ -152,9 +154,11 @@ python main.py</code></pre>
     <tr><td><code>flux-2-klein-4b.safetensors</code> (~7.8 GB, Mac — fp8 does not run on Apple Silicon MPS)</td><td><code>ComfyUI/models/diffusion_models/</code></td><td><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/flux-2-klein-4b.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
     <tr><td><code>qwen_3_4b.safetensors</code> (~8 GB)</td><td><code>ComfyUI/models/text_encoders/</code></td><td><a href="https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
     <tr><td><code>flux2-vae.safetensors</code> (~0.3 GB)</td><td><code>ComfyUI/models/vae/</code></td><td><a href="https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
+    <tr><td><code>RealESRGAN_x4plus.safetensors</code> (~67 MB, GAN upscaler, BSD-3-Clause)</td><td><code>ComfyUI/models/upscale_models/</code></td><td><a href="https://huggingface.co/Comfy-Org/Real-ESRGAN/resolve/main/RealESRGAN_x4plus.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
   </table>
   <ul>
     <li>The panel accepts either diffusion file and picks whichever it finds — download the fp8 one for NVIDIA, the full one for Mac.</li>
+    <li>RealESRGAN powers Preview-mode upscale and the <strong>Upscale Layer 2x</strong> button. Without it, Preview falls back to bilinear (the status line says so) and AI Fill still works — <strong>Check Server</strong> names the upscaler as found or missing. A <code>RealESRGAN_x4plus.pth</code> in <code>upscale_models</code> also works.</li>
     <li><code>flux2-vae.safetensors</code> is NOT the Flux.1 <code>ae.safetensors</code> — the wrong VAE is the classic Klein failure.</li>
     <li>Do not use Flux Fill (<code>flux1-fill-dev</code>): strong inpainting, but a non-commercial license. Klein is the commercial-safe default.</li>
     <li>8GB NVIDIA cards: the fp8 model + Qwen encoder will offload to system RAM between stages. The first tile is slow (model loading); later tiles are faster. If you hit out-of-memory, set Tier to Small and close other GPU apps.</li>
