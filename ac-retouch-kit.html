@@ -177,11 +177,11 @@
 
   <div class="wrap">
 
-    <section class="baSection reveal" id="si-rebuild">
+    <section class="baSection" id="si-rebuild">
       <div class="fnum" style="text-align:center">SI Rebuild &middot; Before / After</div>
       <h2 class="section">Local Super Intelligence Rebuild</h2>
       <p class="sub">On your machine. No credits. No uploads. Select the problem, describe the fix — <b>Fast Rebuild (recommended)</b> for the edit in seconds, Quality 2x / 3x / 4x when the file has to grow. Drag each slider to compare, from simple fixes to complex rebuilds. Every rebuild lands on its own masked layer: keep it, dial it back, or throw it away.</p>
-<h3 class="baGroup">Simple fixes</h4><section class="baCard"><h4 class="baTitle">Stray hair across the face</h4>
+<h3 class="baGroup">Simple fixes</h3><section class="baCard"><h4 class="baTitle">Stray hair across the face</h4>
 <div class="ba" style="--pos:50%">
 <img class="after" loading="lazy" src="images/retouch-kit/01-stray-hair-after.jpg" alt="Stray hair across the face after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/01-stray-hair-before.jpg" alt="Stray hair across the face before"></div>
@@ -216,7 +216,7 @@
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Weathered skin, softened">
-</div><p>Spots and redness calmed, beard protected.</p></section><h3 class="baGroup">Shadow and reflection</h4><section class="baCard"><h4 class="baTitle">Leaf shadow on a face</h4>
+</div><p>Spots and redness calmed, beard protected.</p></section><h3 class="baGroup">Shadow and reflection</h3><section class="baCard"><h4 class="baTitle">Leaf shadow on a face</h4>
 <div class="ba" style="--pos:50%">
 <img class="after" loading="lazy" src="images/retouch-kit/06-shadow-after.jpg" alt="Leaf shadow on a face after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/06-shadow-before.jpg" alt="Leaf shadow on a face before"></div>
@@ -230,7 +230,7 @@
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Reflection out of eyeglasses">
-</div><p>Eyes back behind the lenses.</p></section><h3 class="baGroup">Removal</h4><section class="baCard"><h4 class="baTitle">Full tattoo, removed</h4>
+</div><p>Eyes back behind the lenses.</p></section><h3 class="baGroup">Removal</h3><section class="baCard"><h4 class="baTitle">Full tattoo, removed</h4>
 <div class="ba" style="--pos:50%">
 <img class="after" loading="lazy" src="images/retouch-kit/08-tattoo-after.jpg" alt="Full tattoo, removed after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/08-tattoo-before.jpg" alt="Full tattoo, removed before"></div>
@@ -251,7 +251,7 @@
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: A whole crowd, rebuilt street">
-</div><p>Crowd gone, street reconstructed underneath.</p></section><h3 class="baGroup">Wires and signs</h4><section class="baCard"><h4 class="baTitle">Tram wires over a city street</h4>
+</div><p>Crowd gone, street reconstructed underneath.</p></section><h3 class="baGroup">Wires and signs</h3><section class="baCard"><h4 class="baTitle">Tram wires over a city street</h4>
 <div class="ba" style="--pos:50%">
 <img class="after" loading="lazy" src="images/retouch-kit/11-tram-wires-after.jpg" alt="Tram wires over a city street after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/11-tram-wires-before.jpg" alt="Tram wires over a city street before"></div>
@@ -265,7 +265,7 @@
 <span class="tag left">Before</span><span class="tag right">After</span>
 <div class="handle" aria-hidden="true"><span>&#8596;</span></div>
 <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: Sign pole covering half a facade">
-</div><p>Rebuilt window by window, in perspective.</p></section><h3 class="baGroup">Complex rebuilds</h4><section class="baCard"><h4 class="baTitle">Red-brick facade rebuild</h4>
+</div><p>Rebuilt window by window, in perspective.</p></section><h3 class="baGroup">Complex rebuilds</h3><section class="baCard"><h4 class="baTitle">Red-brick facade rebuild</h4>
 <div class="ba" style="--pos:50%">
 <img class="after" loading="lazy" src="images/retouch-kit/13-facade-after.jpg" alt="Red-brick facade rebuild after">
 <div class="before-wrap"><img class="before" loading="lazy" src="images/retouch-kit/13-facade-before.jpg" alt="Red-brick facade rebuild before"></div>
@@ -487,7 +487,7 @@ document.querySelectorAll('.ba').forEach(function(ba){
 });
 </script>
 <script>
-(function(){try{var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.12});els.forEach(function(e){io.observe(e)});}catch(e){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});}})();
+(function(){try{var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:0,rootMargin:'0px 0px -5% 0px'});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500);}catch(e){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});}})();
 </script>
 <script data-bs-track="1">
 (function () {
