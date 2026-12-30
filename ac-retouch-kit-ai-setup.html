@@ -158,7 +158,7 @@ python main.py</code></pre>
   </table>
   <ul>
     <li>The panel accepts either diffusion file and picks whichever it finds — download the fp8 one for NVIDIA, the full one for Mac.</li>
-    <li>The quality model powers Fast Rebuild finishing and the <strong>Upscale Layer</strong> button (Quality 2x / 3x / 4x, default 4x). Without it, Fast Rebuild falls back to a basic resize (the status line says so) and SI Rebuild still works — <strong>Check Server</strong> names the upscaler as found or missing. A <code>RealESRGAN_x4plus.pth</code> in <code>upscale_models</code> also works.</li>
+    <li>The quality model powers Fast Rebuild finishing, <strong>Enhance Layer</strong> (same document size, sharper layer above) and <strong>Upscale Document</strong> (true enlargement &mdash; composite rebuilt in 1024px tiles into a NEW document at Quality 2x / 3x / 4x, default 4x; tiling keeps VRAM bounded on big files and Photoshop&rsquo;s 300,000px limit is checked first). Without it, Fast Rebuild falls back to a basic resize (the status line says so) and SI Rebuild still works — <strong>Check Server</strong> names the upscaler as found or missing. A <code>RealESRGAN_x4plus.pth</code> in <code>upscale_models</code> also works.</li>
     <li><code>flux2-vae.safetensors</code> is NOT the Flux.1 <code>ae.safetensors</code> — the wrong VAE is the classic Klein failure.</li>
     <li>Do not use Flux Fill (<code>flux1-fill-dev</code>): strong inpainting, but a non-commercial license. Klein is the commercial-safe default.</li>
     <li>8GB NVIDIA cards: the fp8 model + Qwen encoder will offload to system RAM between stages. The first tile is slow (model loading); later tiles are faster. If you hit out-of-memory, set Tier to Small and close other GPU apps.</li>
