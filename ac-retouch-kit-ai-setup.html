@@ -133,6 +133,40 @@ pip install -r requirements.txt
 python main.py</code></pre>
   <p>Apple Silicon uses MPS automatically. Update ComfyUI to a current build — Klein needs the FLUX.2 core nodes (ComfyUI 0.9+; newer is better).</p>
 
+  <h2>Mac external drive install (no admin, nothing on the workstation)</h2>
+  <p>On a studio Mac where you can&rsquo;t — or don&rsquo;t want to — install anything, put the whole engine on an external SSD and run it from there. Unplug the drive and the workstation is exactly as you found it: no installer, no admin password, no files left behind. The panel doesn&rsquo;t care where ComfyUI lives; it only talks to <code>http://localhost:8188</code>.</p>
+  <ul>
+    <li><strong>Drive:</strong> SSD, <strong>64 GB minimum, 128 GB recommended</strong>, formatted <strong>APFS</strong>. Total footprint is about 25 GB (engine + Python environment ~5&ndash;8 GB, Mac model files ~16 GB, room to grow). Do <strong>not</strong> use exFAT — it breaks the Python environment&rsquo;s links and permissions. If your scratch drive is exFAT for cross-platform work, add a separate APFS volume in Disk Utility or use a dedicated SSD.</li>
+    <li><strong>Speed:</strong> models can live on your scratch drive if it&rsquo;s a fast SSD. A slow spinning drive means slow model loads on every start.</li>
+    <li><strong>Path:</strong> keep the folder name simple, no spaces — e.g. <code>/Volumes/SI-Drive/ComfyUI</code>. The Python environment remembers its own path, so don&rsquo;t rename the drive or move the folder afterward; if you do, delete the <code>venv</code> folder and recreate it (step 3 below).</li>
+    <li><strong>Prerequisite:</strong> <code>git</code> and <code>python3</code> must already run on the Mac (check with <code>git --version</code> and <code>python3 --version</code> in Terminal). If macOS offers to install the Command Line Tools instead, that part needs an admin — ask IT, or set the drive up on your own Mac first and just carry it in.</li>
+  </ul>
+  <p>Set it up once, in Terminal:</p>
+  <pre><code>cd /Volumes/SI-Drive
+git clone https://github.com/comfyanonymous/ComfyUI
+cd ComfyUI
+python3 -m venv venv
+source venv/bin/activate
+pip install torch torchvision torchaudio
+pip install -r requirements.txt</code></pre>
+  <p>Apple Silicon uses MPS automatically — the standard Mac PyTorch wheels include it, no special build needed.</p>
+  <p>Then put the <strong>Mac full-size</strong> model files on the drive (step 2 below has the download links; the panel&rsquo;s <strong>Download Models</strong> button also works — point it at the drive&rsquo;s <code>models</code> folder):</p>
+  <pre><code>/Volumes/SI-Drive/ComfyUI/models/
+├── diffusion_models/
+│   └── flux-2-klein-4b.safetensors    (~7.8 GB, full precision — fp8 does not run on MPS)
+├── text_encoders/
+│   └── qwen_3_4b.safetensors          (~8 GB)
+├── vae/
+│   └── flux2-vae.safetensors           (~0.3 GB)
+└── upscale_models/
+    └── RealESRGAN_x4plus.safetensors  (~67 MB)</code></pre>
+  <p>Every session after that, plug in the drive and launch:</p>
+  <pre><code>cd /Volumes/SI-Drive/ComfyUI
+source venv/bin/activate
+python main.py --listen 127.0.0.1 --port 8188</code></pre>
+  <p>Leave that Terminal window running while you work. In Photoshop, the panel&rsquo;s Server field stays <code>http://localhost:8188</code> — use the word <code>localhost</code>, not the numeric address (a Photoshop UXP bug rejects <code>127.0.0.1</code> in the panel, even though the server listens on it). Hit <strong>Check Server</strong> in the SI Rebuild section: it should name the Mac&rsquo;s GPU, tier, and &ldquo;Models found&rdquo;. When you&rsquo;re done, Ctrl+C in Terminal, then eject the drive properly — never yank it while ComfyUI is running.</p>
+  <div class="callout warn"><strong>House rules still apply:</strong> running from your own drive avoids installing on the workstation, but using AI fill on client work is still a studio-policy call. Ask first.</div>
+
   <h2>2. Download the four model files (~12.6 GB total)</h2>
   <div class="callout"><strong>Easy path (v3.13+):</strong> in Photoshop open <strong>SI Rebuild</strong> and hit <strong>Download Models</strong>. Pick your ComfyUI <code>models</code> folder (ComfyUI Desktop: <code>ComfyUI-Shared/models</code>; picking the ComfyUI root works too). All four files download from Hugging Face into the right subfolders with progress in the status line — Macs get the full-precision model automatically, Windows/NVIDIA gets fp8. Restart ComfyUI afterward, then <strong>Check Server</strong>.</div>
   <p>Where the files land:</p>
