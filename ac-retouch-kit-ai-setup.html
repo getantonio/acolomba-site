@@ -116,11 +116,11 @@
 </head>
 <body>
 <main class="guide">
-  <p class="kicker">AC Retouch Kit &middot; Version 3.13</p>
+  <p class="kicker">AC Retouch Kit &middot; Version 1.0</p>
   <h1>SI Rebuild Setup Guide</h1>
   <p>Free generative fill inside Photoshop, no Adobe credits. The panel sends your selection to <strong>ComfyUI</strong> running on your own machine with <strong>FLUX.2 Klein 4B</strong> (Apache-2.0, commercial-safe). Big selections auto-tile with feathered overlaps, so print-resolution files work past Adobe&rsquo;s 2048px generation cap. Nothing leaves your computer.</p>
-  <p>The same panel works everywhere — Windows PC, MacBook, studio Mac. Only the ComfyUI install differs; the panel auto-picks tile size from the GPU it finds (Tier: Auto), or set Small / Medium / Large yourself.</p>
-  <div class="callout"><strong>First time?</strong> Install ComfyUI (step 1), download the four model files (step 2), start ComfyUI, then in the panel open <strong>SI Rebuild</strong> and hit <strong>Check Server</strong>. The server address is <code>http://localhost:8188</code>.</div>
+  <p>The same panel works everywhere — Windows PC, MacBook, studio Mac. Only the ComfyUI install differs. Models come in three sizes — <strong>Small, Medium, Large</strong> — and the panel&rsquo;s <strong>Auto (from GPU)</strong> setting picks the right size for your machine&rsquo;s memory, or force a size yourself in <strong>Check &amp; Setup</strong>.</p>
+  <div class="callout"><strong>First time?</strong> Install ComfyUI (step 1), download one model set (step 2), start ComfyUI, then in the panel open <strong>SI Rebuild</strong> and hit <strong>Check Server</strong>. The server address is <code>http://localhost:8188</code>.</div>
 
   <h2>1. Install ComfyUI</h2>
   <p><strong>Windows PC (NVIDIA, e.g. GTX 2070 8GB):</strong> Download the ComfyUI portable (NVIDIA) build from <a href="https://github.com/comfyanonymous/ComfyUI/releases" target="_blank" rel="noopener">github.com/comfyanonymous/ComfyUI/releases</a> — unzip anywhere, run <code>run_nvidia_gpu.bat</code>. It serves at <code>http://localhost:8188</code>. The portable build needs no installer and can live on an external drive.</p>
@@ -136,7 +136,7 @@ python main.py</code></pre>
   <h2>Mac external drive install (no admin, nothing on the workstation)</h2>
   <p>On a studio Mac where you can&rsquo;t — or don&rsquo;t want to — install anything, put the whole engine on an external SSD and run it from there. Unplug the drive and the workstation is exactly as you found it: no installer, no admin password, no files left behind. The panel doesn&rsquo;t care where ComfyUI lives; it only talks to <code>http://localhost:8188</code>.</p>
   <ul>
-    <li><strong>Drive:</strong> SSD, <strong>64 GB minimum, 128 GB recommended</strong>, formatted <strong>APFS</strong>. Total footprint is about 25 GB (engine + Python environment ~5&ndash;8 GB, Mac model files ~16 GB, room to grow). Do <strong>not</strong> use exFAT — it breaks the Python environment&rsquo;s links and permissions. If your scratch drive is exFAT for cross-platform work, add a separate APFS volume in Disk Utility or use a dedicated SSD.</li>
+    <li><strong>Drive:</strong> SSD, <strong>64 GB minimum, 128 GB recommended</strong>, formatted <strong>APFS</strong>. Total footprint is about 15&ndash;25 GB depending on model size (engine + Python environment ~5&ndash;8 GB, models ~5.3 GB Small / ~6.7 GB Medium / ~16.1 GB Large, room to grow). A slow drive makes model loads and memory swapping painful — fast SSD matters. Do <strong>not</strong> use exFAT — it breaks the Python environment&rsquo;s links and permissions. If your scratch drive is exFAT for cross-platform work, add a separate APFS volume in Disk Utility or use a dedicated SSD.</li>
     <li><strong>Speed:</strong> models can live on your scratch drive if it&rsquo;s a fast SSD. A slow spinning drive means slow model loads on every start.</li>
     <li><strong>Path:</strong> keep the folder name simple, no spaces — e.g. <code>/Volumes/SI-Drive/ComfyUI</code>. The Python environment remembers its own path, so don&rsquo;t rename the drive or move the folder afterward; if you do, delete the <code>venv</code> folder and recreate it (step 3 below).</li>
     <li><strong>Prerequisite:</strong> <code>git</code> and <code>python3</code> must already run on the Mac (check with <code>git --version</code> and <code>python3 --version</code> in Terminal). If macOS offers to install the Command Line Tools instead, that part needs an admin — ask IT, or set the drive up on your own Mac first and just carry it in.</li>
@@ -150,16 +150,16 @@ source venv/bin/activate
 pip install torch torchvision torchaudio
 pip install -r requirements.txt</code></pre>
   <p>Apple Silicon uses MPS automatically — the standard Mac PyTorch wheels include it, no special build needed.</p>
-  <p>Then put the <strong>Mac full-size</strong> model files on the drive (step 2 below has the download links; the panel&rsquo;s <strong>Download Models</strong> button also works — point it at the drive&rsquo;s <code>models</code> folder):</p>
+  <p>Then put a model set on the drive (step 2 below has direct download links for every size; the panel&rsquo;s <strong>Download Models</strong> button also works — point it at the drive&rsquo;s <code>models</code> folder). On a 24 GB Mac, <strong>Medium</strong> is the right set — Large full-size models plus Photoshop will run a 24 GB machine out of memory. Medium on the drive looks like:</p>
   <pre><code>/Volumes/SI-Drive/ComfyUI/models/
 ├── diffusion_models/
-│   └── flux-2-klein-4b.safetensors    (~7.8 GB, full precision — fp8 does not run on MPS)
+│   └── flux-2-klein-4b-Q6_K.gguf      (~3.4 GB, Medium)
 ├── text_encoders/
-│   └── qwen_3_4b.safetensors          (~8 GB)
+│   └── qwen3_4b_dhq_2p9.gguf          (~2.9 GB, Medium)
 ├── vae/
-│   └── flux2-vae.safetensors           (~0.3 GB)
+│   └── flux2-vae.safetensors           (~0.3 GB, every size)
 └── upscale_models/
-    └── RealESRGAN_x4plus.safetensors  (~67 MB)</code></pre>
+    └── RealESRGAN_x4plus.safetensors  (~67 MB, every size)</code></pre>
   <p>Every session after that, plug in the drive and launch:</p>
   <pre><code>cd /Volumes/SI-Drive/ComfyUI
 source venv/bin/activate
@@ -167,43 +167,66 @@ python main.py --listen 127.0.0.1 --port 8188</code></pre>
   <p>Leave that Terminal window running while you work. In Photoshop, the panel&rsquo;s Server field stays <code>http://localhost:8188</code> — use the word <code>localhost</code>, not the numeric address (a Photoshop UXP bug rejects <code>127.0.0.1</code> in the panel, even though the server listens on it). Hit <strong>Check Server</strong> in the SI Rebuild section: it should name the Mac&rsquo;s GPU, tier, and &ldquo;Models found&rdquo;. When you&rsquo;re done, Ctrl+C in Terminal, then eject the drive properly — never yank it while ComfyUI is running.</p>
   <div class="callout warn"><strong>House rules still apply:</strong> running from your own drive avoids installing on the workstation, but using AI fill on client work is still a studio-policy call. Ask first.</div>
 
-  <h2>2. Download the four model files (~12.6 GB total)</h2>
-  <div class="callout"><strong>Easy path (v3.13+):</strong> in Photoshop open <strong>SI Rebuild</strong> and hit <strong>Download Models</strong>. Pick your ComfyUI <code>models</code> folder (ComfyUI Desktop: <code>ComfyUI-Shared/models</code>; picking the ComfyUI root works too). All four files download from Hugging Face into the right subfolders with progress in the status line — Macs get the full-precision model automatically, Windows/NVIDIA gets fp8. Restart ComfyUI afterward, then <strong>Check Server</strong>.</div>
-  <p>Where the files land:</p>
-  <pre><code>ComfyUI/
-└── models/
-    ├── diffusion_models/
-    │   ├── flux-2-klein-4b-fp8.safetensors   (Windows/NVIDIA)
-    │   └── flux-2-klein-4b.safetensors       (Mac, full precision)
-    ├── text_encoders/
-    │   └── qwen_3_4b.safetensors
-    ├── vae/
-    │   └── flux2-vae.safetensors
-    └── upscale_models/
-        └── RealESRGAN_x4plus.safetensors</code></pre>
-  <p><strong>Manual path:</strong> download each file (direct links) and move it into the folder shown.</p>
+  <h2>2. Download a model set — Small, Medium, or Large</h2>
+  <p>Same model, three sizes. Bigger is not better if it doesn&rsquo;t fit next to Photoshop — pick by your machine&rsquo;s memory. <strong>Auto (from GPU)</strong> in the panel does this for you; the sets can also sit side by side and the pulldown chooses which one runs.</p>
+  <table>
+    <tr><th>Size</th><th>Download</th><th>For</th><th>Quality</th></tr>
+    <tr><td><strong>Small</strong> (GGUF Q4)</td><td>~5.3 GB</td><td>Mac 16 GB or less; PC GPU 10 GB or less</td><td>Fastest, lightest. Noticeable fine-detail loss — the fallback if Medium won&rsquo;t fit.</td></tr>
+    <tr><td><strong>Medium</strong> (GGUF Q6 + DHQ encoder)</td><td>~6.7 GB</td><td><strong>Mac 24 GB (the common case)</strong>; PC GPU 11&ndash;20 GB</td><td>Very close to full size. This is the one most machines should run.</td></tr>
+    <tr><td><strong>Large</strong> (full precision Mac / fp8 PC)</td><td>~16.1 GB Mac, ~12.6 GB PC</td><td>Mac 48 GB+; PC GPU 21 GB+</td><td>Reference quality. On a 24 GB Mac it will fight Photoshop for memory and can get killed by macOS — use Medium there.</td></tr>
+  </table>
+  <div class="callout"><strong>Easy path:</strong> in Photoshop open <strong>SI Rebuild &rarr; Check &amp; Setup</strong>, leave the pulldown on <strong>Auto (from GPU)</strong> (or force Small / Medium / Large), and hit <strong>Download Models</strong> — the button names the set it will fetch, e.g. &ldquo;Auto &rarr; Medium ~6.7 GB&rdquo;. Pick your ComfyUI <code>models</code> folder (ComfyUI Desktop: <code>ComfyUI-Shared/models</code>; picking the ComfyUI root works too). Files download from Hugging Face into the right subfolders with progress in the status line; re-running skips files already complete. Restart ComfyUI afterward, then <strong>Check Server</strong> — it reports each size ready or missing.</div>
+  <p><strong>Manual path:</strong> direct download links for every file, every size. Download one set (diffusion + text encoder) plus the two shared files, and move each into the folder shown.</p>
+
+  <h3>Small — GGUF Q4, ~5.3 GB total</h3>
   <table>
     <tr><th>File</th><th>Put in</th><th>Source</th></tr>
-    <tr><td><code>flux-2-klein-4b-fp8.safetensors</code> (~4.1 GB, Windows/NVIDIA)</td><td><code>ComfyUI/models/diffusion_models/</code></td><td><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/main/flux-2-klein-4b-fp8.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
-    <tr><td><code>flux-2-klein-4b.safetensors</code> (~7.8 GB, Mac — fp8 does not run on Apple Silicon MPS)</td><td><code>ComfyUI/models/diffusion_models/</code></td><td><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/flux-2-klein-4b.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
-    <tr><td><code>qwen_3_4b.safetensors</code> (~8 GB)</td><td><code>ComfyUI/models/text_encoders/</code></td><td><a href="https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
-    <tr><td><code>flux2-vae.safetensors</code> (~0.3 GB)</td><td><code>ComfyUI/models/vae/</code></td><td><a href="https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
+    <tr><td><code>flux-2-klein-4b-Q4_K_M.gguf</code> (~2.6 GB, diffusion)</td><td><code>ComfyUI/models/diffusion_models/</code></td><td><a href="https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf" target="_blank" rel="noopener">Direct download</a></td></tr>
+    <tr><td><code>Qwen3-4B-Q4_K_M.gguf</code> (~2.5 GB, text encoder)</td><td><code>ComfyUI/models/text_encoders/</code></td><td><a href="https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf" target="_blank" rel="noopener">Direct download</a></td></tr>
+  </table>
+
+  <h3>Medium — GGUF Q6 + DHQ encoder, ~6.7 GB total</h3>
+  <table>
+    <tr><th>File</th><th>Put in</th><th>Source</th></tr>
+    <tr><td><code>flux-2-klein-4b-Q6_K.gguf</code> (~3.4 GB, diffusion)</td><td><code>ComfyUI/models/diffusion_models/</code></td><td><a href="https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q6_K.gguf" target="_blank" rel="noopener">Direct download</a></td></tr>
+    <tr><td><code>qwen3_4b_dhq_2p9.gguf</code> (~2.9 GB, text encoder)</td><td><code>ComfyUI/models/text_encoders/</code></td><td><a href="https://huggingface.co/pottokao/Qwen3-4B-Text-Encoder-DHQ-GGUF/resolve/main/qwen3_4b_dhq_2p9.gguf" target="_blank" rel="noopener">Direct download</a></td></tr>
+  </table>
+  <div class="callout"><strong>Small and Medium need one extra piece:</strong> the <strong>ComfyUI-GGUF</strong> custom node (Large does not). Install once, in Terminal:
+  <pre><code>cd ComfyUI/custom_nodes
+git clone https://github.com/city96/ComfyUI-GGUF
+cd ..
+source venv/bin/activate
+pip install -r custom_nodes/ComfyUI-GGUF/requirements.txt</code></pre>
+  Then restart ComfyUI. <strong>Check Server</strong> tells you if this node is missing and repeats these steps.</div>
+
+  <h3>Large — full precision (Mac) / fp8 (PC), ~16.1 GB Mac / ~12.6 GB PC total</h3>
+  <table>
+    <tr><th>File</th><th>Put in</th><th>Source</th></tr>
+    <tr><td><code>flux-2-klein-4b.safetensors</code> (~7.8 GB, Mac diffusion, full precision — fp8 does not run on Apple Silicon MPS)</td><td><code>ComfyUI/models/diffusion_models/</code></td><td><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/flux-2-klein-4b.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
+    <tr><td><code>flux-2-klein-4b-fp8.safetensors</code> (~4.1 GB, Windows/NVIDIA diffusion — download this one instead of the Mac file on PC)</td><td><code>ComfyUI/models/diffusion_models/</code></td><td><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/main/flux-2-klein-4b-fp8.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
+    <tr><td><code>qwen_3_4b.safetensors</code> (~8 GB, text encoder, both platforms)</td><td><code>ComfyUI/models/text_encoders/</code></td><td><a href="https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
+  </table>
+
+  <h3>Shared by every size</h3>
+  <table>
+    <tr><th>File</th><th>Put in</th><th>Source</th></tr>
+    <tr><td><code>flux2-vae.safetensors</code> (~0.3 GB, VAE)</td><td><code>ComfyUI/models/vae/</code></td><td><a href="https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
     <tr><td><code>RealESRGAN_x4plus.safetensors</code> (~67 MB, GAN upscaler, BSD-3-Clause)</td><td><code>ComfyUI/models/upscale_models/</code></td><td><a href="https://huggingface.co/Comfy-Org/Real-ESRGAN/resolve/main/RealESRGAN_x4plus.safetensors" target="_blank" rel="noopener">Direct download</a></td></tr>
   </table>
   <ul>
-    <li>The panel accepts either diffusion file and picks whichever it finds — download the fp8 one for NVIDIA, the full one for Mac.</li>
+    <li>Sets coexist: download Small and Medium both, then switch sizes in the <strong>Check &amp; Setup</strong> pulldown to compare. The panel runs the selected set and refuses with an exact missing-file list if that set is incomplete.</li>
     <li>The quality model powers Fast Rebuild finishing, <strong>Enhance Layer</strong> (same document size, sharper layer above) and <strong>Upscale Document</strong> (true enlargement &mdash; composite rebuilt in 1024px tiles into a NEW document at Quality 2x / 3x / 4x, default 4x; tiling keeps VRAM bounded on big files and Photoshop&rsquo;s 300,000px limit is checked first). Without it, Fast Rebuild falls back to a basic resize (the status line says so) and SI Rebuild still works — <strong>Check Server</strong> names the upscaler as found or missing. A <code>RealESRGAN_x4plus.pth</code> in <code>upscale_models</code> also works.</li>
     <li><code>flux2-vae.safetensors</code> is NOT the Flux.1 <code>ae.safetensors</code> — the wrong VAE is the classic Klein failure.</li>
     <li>Do not use Flux Fill (<code>flux1-fill-dev</code>): strong inpainting, but a non-commercial license. Klein is the commercial-safe default.</li>
-    <li>8GB NVIDIA cards: the fp8 model + Qwen encoder will offload to system RAM between stages. The first tile is slow (model loading); later tiles are faster. If you hit out-of-memory, set Tier to Small and close other GPU apps.</li>
-    <li>Apple Silicon with 24GB: use the full-precision (non-fp8) model; generation is slower per tile than CUDA but bigger tiles fit.</li>
+    <li>8GB NVIDIA cards: Auto picks Small. Forcing Large (fp8 + full Qwen encoder) offloads to system RAM between stages and is slow; the first tile is slowest (model loading). Out-of-memory: drop a size and close other GPU apps.</li>
+    <li>Apple Silicon with 24GB: <strong>Medium</strong>. Large full-size models are ~16 GB before Photoshop and macOS — that combination gets killed for memory. Medium is ~6.7 GB and leaves Photoshop room to work.</li>
   </ul>
 
   <h2>3. First test</h2>
   <ol>
     <li>Start ComfyUI and confirm <code>http://localhost:8188</code> opens in a browser.</li>
-    <li>Quit Photoshop, install AC Retouch Kit v3.13 (manual installer or .ccx), reopen Photoshop.</li>
-    <li>Open the <strong>SI Rebuild</strong> section and hit <strong>Check Server</strong>. The status should name your GPU, tier, and &ldquo;Models found&rdquo;. If it lists MISSING MODELS, the files are in the wrong folders — fix and re-check.</li>
+    <li>Quit Photoshop, install AC Retouch Kit (manual installer or .ccx), reopen Photoshop.</li>
+    <li>Open the <strong>SI Rebuild</strong> section and hit <strong>Check Server</strong>. The status should name your GPU, the model set (e.g. &ldquo;Medium (GGUF) (Auto &rarr; Medium)&rdquo;), and which sizes are ready or missing. Missing files are usually in the wrong folders — fix and re-check.</li>
     <li>Open a test image, make a small selection (under ~800px), leave the prompt empty (= remove object) or type what should be there, and hit <strong>SI Rebuild Selection</strong> (mode: <strong>Fast Rebuild (recommended)</strong>; Tiled is experimental with varied results). The result lands as a new &ldquo;SI Rebuild Fast&rdquo; layer masked to your selection. Originals untouched.</li>
     <li>Then select something big (over 1024px on an 8GB card) and watch the status count tiles — that&rsquo;s the tiling path for print files.</li>
   </ol>
@@ -214,10 +237,10 @@ python main.py --listen 127.0.0.1 --port 8188</code></pre>
     <li><strong>Download Models failed</strong> — read the exact wording in the status line; re-running skips files already complete, and the manual direct links above always work as fallback.</li>
     <li><strong>Generation failed / node errors</strong> — read the exact wording in the panel status line and in the ComfyUI console window. Update ComfyUI first; Klein needs current FLUX.2 core nodes.</li>
     <li><strong>Result shifted or soft</strong> — Klein edit regenerates the whole tile; the mask confines it to your selection. Feather your selection slightly for invisible edges.</li>
-    <li><strong>Slow first tile</strong> — normal: ~12 GB of models loading into VRAM/RAM.</li>
+    <li><strong>Slow first tile</strong> — normal: models loading into VRAM/RAM (5&ndash;16 GB depending on size), slower from an external drive. If it hangs for many minutes or the engine gets killed (<code>zsh: killed</code>), the set is too big for the machine — drop to Medium or Small.</li>
   </ul>
 
-  <div class="callout warn"><strong>At a studio or on client work:</strong> local means client pixels never leave the machine — but installing ComfyUI/models on a work machine and running client work through AI fill are house-policy calls. Ask first. The panel itself is identical everywhere; Tier Auto picks the bigger tile size on stronger hardware.</div>
+  <div class="callout warn"><strong>At a studio or on client work:</strong> local means client pixels never leave the machine — but installing ComfyUI/models on a work machine and running client work through AI fill are house-policy calls. Ask first. The panel itself is identical everywhere; Auto picks the model size that fits the machine.</div>
 
   <h2>Sources</h2>
   <ul>
