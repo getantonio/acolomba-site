@@ -126,10 +126,10 @@
       <li><strong>Describe the local fix only.</strong> Say what changes inside the selection — nothing else.</li>
       <li><strong>Lock everything else.</strong> End with &ldquo;keep &hellip; exactly the same&rdquo; — skin tone, lighting, colors, background. The panel already adds its own keep-everything-else instruction; naming the things that matter for your shot makes it stronger.</li>
       <li><strong>Describe the result, not just the removal.</strong> &ldquo;Even sunlight on skin&rdquo; beats &ldquo;remove shadow&rdquo; alone.</li>
-      <li><strong>Tight band selections.</strong> Select where the problem is, not the whole subject. Whole-image selections regenerate everything, tile by tile.</li>
+      <li><strong>Tight band selections.</strong> Select where the problem is, not the whole subject. Whole-image selections regenerate everything.</li>
       <li><strong>Feather a few pixels.</strong> The result lands masked to your selection; a feathered edge is an invisible edge.</li>
-      <li><strong>No global color or look instructions.</strong> &ldquo;Color balance this&rdquo; or &ldquo;make it warmer&rdquo; makes every tile decide the look for itself — and the tiles will disagree. Color work belongs on adjustment layers.</li>
-      <li><strong>Skin smoothing is Fast Skin, not SI Rebuild.</strong> Generative skin goes plastic and shifts color per tile. Use SI Rebuild for specific local defects only.</li>
+      <li><strong>No global color or look instructions.</strong> &ldquo;Color balance this&rdquo; or &ldquo;make it warmer&rdquo; makes the model change the look across the whole selection. Color work belongs on adjustment layers.</li>
+      <li><strong>Skin smoothing is Fast Skin, not SI Rebuild.</strong> Generative skin goes plastic and shifts color. Use SI Rebuild for specific local defects only.</li>
       <li><strong>Empty prompt = remove object.</strong> Leave the prompt blank and the panel reconstructs the background.</li>
     </ul>
   </div>
@@ -141,7 +141,7 @@
   </section>
   <section class="card" style="margin:18px 0">
     <h3>Retouch skin — carefully</h3>
-    <p><strong>Selection:</strong> SI Rebuild is not a skin smoother. Generative skin goes plastic and can shift color from tile to tile, so use Fast Skin / Fast Skin 2 for smoothing and texture work. Reserve SI Rebuild for a specific local defect: a blemish cluster, a scar, a stray mark. Select only that spot, tight.</p>
+    <p><strong>Selection:</strong> SI Rebuild is not a skin smoother. Generative skin goes plastic and can shift color, so use Fast Skin / Fast Skin 2 for smoothing and texture work. Reserve SI Rebuild for a specific local defect: a blemish cluster, a scar, a stray mark. Select only that spot, tight.</p>
     <pre><code>remove the blemish, clean natural skin with real pores and texture, keep skin tone, lighting and surrounding skin exactly the same</code></pre>
   </section>
   <section class="card" style="margin:18px 0">
@@ -151,7 +151,7 @@
   </section>
   <section class="card" style="margin:18px 0">
     <h3>Extend this part of the image</h3>
-    <p><strong>Selection:</strong> Extend the canvas first, then select the new empty area plus a strip of the existing image along the seam. The overlap strip is what teaches the model your horizon, texture and light. Big extensions tile automatically.</p>
+    <p><strong>Selection:</strong> Extend the canvas first, then select the new empty area plus a strip of the existing image along the seam. The overlap strip is what teaches the model your horizon, texture and light. Keep the selection to the new area plus that seam strip.</p>
     <pre><code>extend the background naturally, continue the same scene, horizon, texture, lighting and colors exactly the same</code></pre>
   </section>
   <section class="card" style="margin:18px 0">
@@ -166,7 +166,7 @@
   </section>
   <section class="card" style="margin:18px 0">
     <h3>Flyaway and crossed hairs</h3>
-    <p><strong>Selection:</strong> Do not select the whole head. Lasso a loose band around the hairline edges where the flyaways actually are, feathered a few pixels — fewer tiles, no regenerated face, no color drift.</p>
+    <p><strong>Selection:</strong> Do not select the whole head. Lasso a loose band around the hairline edges where the flyaways actually are, feathered a few pixels — a tighter fix, no regenerated face, no color drift.</p>
     <pre><code>remove flyaway and crossed hairs, clean hair edges against the background, keep hair color, skin, lighting and background exactly the same</code></pre>
   </section>
   <section class="card" style="margin:18px 0">
@@ -176,7 +176,7 @@
   </section>
   <section class="card" style="margin:18px 0">
     <h3>Remove wires and poles</h3>
-    <p><strong>Selection:</strong> Select along the wires rather than the whole sky — a long loose selection following the wire run keeps tile count down. Include the pole only if it goes too.</p>
+    <p><strong>Selection:</strong> Select along the wires rather than the whole sky — a long loose selection following the wire run keeps the fix local. Include the pole only if it goes too.</p>
     <pre><code>remove the wires and pole, clean open sky and background, keep sky color, clouds, lighting and everything else exactly the same</code></pre>
   </section>
   <section class="card" style="margin:18px 0">
@@ -186,7 +186,7 @@
   </section>
   <section class="card" style="margin:18px 0">
     <h3>Replace or repair the sky</h3>
-    <p><strong>Selection:</strong> Select the sky only, stopping at rooftops and treelines with a slight overlap. One consistent sky description matters: mixed instructions make each tile invent its own weather.</p>
+    <p><strong>Selection:</strong> Select the sky only, stopping at rooftops and treelines with a slight overlap. One consistent sky description matters: mixed instructions make the sky change across the frame.</p>
     <pre><code>clean even sky with soft natural clouds, same time of day, keep buildings, horizon, lighting and colors exactly the same</code></pre>
   </section>
   <section class="card" style="margin:18px 0">
@@ -201,7 +201,7 @@
   </section>
   <section class="card" style="margin:18px 0">
     <h3>Background extension (studio)</h3>
-    <p><strong>Selection:</strong> Extend the canvas, select the new area plus a strip of the existing backdrop. Name the backdrop color and falloff so tiles agree with each other.</p>
+    <p><strong>Selection:</strong> Extend the canvas, select the new area plus a strip of the existing backdrop. Name the backdrop color and falloff so the backdrop stays consistent.</p>
     <pre><code>extend the seamless studio background, same color, gradient and falloff, keep subject, lighting and colors exactly the same</code></pre>
   </section>
   <section class="card" style="margin:18px 0">
@@ -215,7 +215,7 @@
     <pre><code>remove the stray object from the garment, clean fabric with the same weave and texture, keep garment color, folds, lighting and everything else exactly the same</code></pre>
   </section>
 
-  <div class="callout warn"><strong>Result looks off?</strong> Shrink the selection, feather more, and make the prompt more local. If tiles came back different colors, a global instruction slipped in — remove it and run again. The result is always a masked layer, so a bad run costs one layer delete.</div>
+  <div class="callout warn"><strong>Result looks off?</strong> Shrink the selection, feather more, and make the prompt more local. If the result came back with shifted color, a global instruction slipped in — remove it and run again. The result is always a masked layer, so a bad run costs one layer delete.</div>
 
   <p style="margin-top:36px"><a class="cta" href="ac-retouch-kit.html">Back to AC Retouch Kit</a> <a class="cta secondary" href="ac-retouch-kit-ai-setup.html">SI Rebuild Setup Guide</a></p>
 </main>
